@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b32">
+<title>Disease Library | MediGuide Global</title>
+<meta name="description" content="Explore educational information about common health conditions, symptoms, risk factors and prevention.">
+
+<style>
+:root{
+ --navy:#071b32;
+ --blue:#1479ed;
+ --cyan:#24c5c9;
+ --bg:#f3f7fc;
+ --text:#192e48;
+ --muted:#718198;
+ --border:#e4ebf3;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{
+ background:white;padding:16px 6%;display:flex;
+ align-items:center;justify-content:space-between;
+ gap:15px;position:sticky;top:0;z-index:10;
+ box-shadow:0 2px 15px #071b3210;
+}
+.logo{font-size:22px;font-weight:800;color:var(--navy)}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:22px}
+nav a{font-size:14px;color:#52647c;font-weight:600}
+nav a:hover{color:var(--blue)}
+.btn{
+ background:var(--blue);color:white;border:0;
+ padding:12px 20px;border-radius:9px;
+ font-weight:700;cursor:pointer;
+}
+.hero{
+ background:linear-gradient(120deg,#071b32,#124c80,#087d91);
+ color:white;text-align:center;padding:65px 20px;
+}
+.hero h1{font-size:clamp(30px,5vw,44px);margin-bottom:12px}
+.hero p{color:#d6e6f5;max-width:680px;margin:0 auto 25px}
+.search{
+ max-width:650px;margin:auto;background:white;
+ display:flex;padding:7px;border-radius:12px;
+}
+.search input{
+ flex:1;min-width:0;padding:13px;
+ border:0;outline:0;font-size:15px;
+}
+.search button{padding:12px 22px}
+.container{max-width:1150px;margin:auto;padding:45px 20px}
+.heading{margin-bottom:22px}
+.heading h2{font-size:25px;color:var(--navy)}
+.heading p{font-size:14px;color:var(--muted)}
+.categories{
+ display:grid;grid-template-columns:repeat(6,1fr);
+ gap:13px;margin-bottom:42px;
+}
+.category{
+ background:white;border:1px solid var(--border);
+ padding:17px 8px;border-radius:13px;
+ text-align:center;cursor:pointer;transition:.2s;
+}
+.category:hover,.category.active{
+ background:#edf5ff;border-color:var(--blue);
+ transform:translateY(-3px);
+}
+.category .icon{font-size:27px}
+.category b{display:block;font-size:12px;margin-top:7px}
+.results-head{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:18px;gap:10px;
+}
+.results-head h2{font-size:23px;color:var(--navy)}
+.results-head span{font-size:13px;color:var(--muted)}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.card{
+ background:white;border:1px solid var(--border);
+ border-radius:15px;padding:22px;transition:.2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 28px #17375b10}
+.card-top{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+.card-icon{
+ width:54px;height:54px;display:grid;
+ place-items:center;background:#eaf3ff;
+ border-radius:13px;font-size:27px;flex-shrink:0;
+}
+.card h3{font-size:18px;color:var(--navy)}
+.category-label{
+ display:inline-block;background:#e8f5ff;color:#1479c9;
+ padding:4px 10px;border-radius:20px;
+ font-size:11px;margin-bottom:11px;
+}
+.card p{font-size:13px;color:#64758b;margin-bottom:15px}
+.card button{
+ width:100%;padding:10px;border-radius:8px;
+ border:1px solid #dceaff;background:#eef5ff;
+ color:#126bd0;font-weight:700;cursor:pointer;
+}
+.card button:hover{background:#dceaff}
+.empty{
+ grid-column:1/-1;text-align:center;
+ padding:40px;background:white;border-radius:14px;
+ color:var(--muted);
+}
+.disclaimer{
+ background:#fff8e9;border:1px solid #f1dfb8;
+ color:#765b27;padding:18px;border-radius:12px;
+ margin-top:35px;font-size:13px;
+}
+.modal{
+ display:none;position:fixed;inset:0;
+ background:#06172ac9;z-index:30;
+ align-items:center;justify-content:center;padding:18px;
+}
+.modal.show{display:flex}
+.modal-box{
+ background:white;width:100%;max-width:620px;
+ max-height:85vh;overflow:auto;padding:27px;
+ border-radius:17px;position:relative;
+}
+.close{
+ position:absolute;right:15px;top:12px;
+ width:34px;height:34px;border:0;
+ border-radius:50%;background:#edf2f7;
+ font-size:20px;cursor:pointer;
+}
+.modal-box h2{font-size:26px;color:var(--navy);margin:10px 0}
+.detail{
+ padding:15px 0;border-bottom:1px solid var(--border);
+}
+.detail h4{color:var(--blue);margin-bottom:5px}
+.detail p{font-size:14px;color:#64758b}
+footer{
+ background:#06172a;color:#b9c8d9;
+ padding:35px 15px;text-align:center;margin-top:35px;
+}
+footer h3{color:white}
+footer p{font-size:13px;margin-top:10px}
+@media(max-width:800px){
+ .categories{grid-template-columns:repeat(3,1fr)}
+ .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:550px){
+ header{flex-wrap:wrap}
+ nav{width:100%;order:3;overflow:auto;gap:15px}
+ nav a{white-space:nowrap}
+ .grid{grid-template-columns:1fr}
+ .container{padding:35px 15px}
+ .hero{padding:50px 15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a href="index.html" class="logo">MediGuide<span> Global</span></a>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="medicine.html">Medicines</a>
+  <a href="scanner.html">Scanner</a>
+  <a href="diseases.html">Diseases</a>
+  <a href="index.html#pricing">Plans</a>
+ </nav>
+ <a href="index.html#account" class="btn">Login</a>
+</header>
+
+<section class="hero">
+ <h1>📚 Disease Information Library</h1>
+ <p>Explore educational information about common health conditions, their symptoms, risk factors and prevention.</p>
+ <div class="search">
+  <input type="search" id="searchInput"
+   placeholder="Search disease name..."
+   oninput="renderDiseases()">
+  <button class="btn" onclick="renderDiseases()">Search</button>
+ </div>
+</section>
+
+<main class="container">
+
+ <div class="heading">
+  <h2>Browse Health Categories</h2>
+  <p>Select a category to explore the available educational entries.</p>
+ </div>
+
+ <div class="categories">
+  <div class="category active" onclick="filterCategory('All',this)">
+   <div class="icon">🌐</div><b>All</b>
+  </div>
+  <div class="category" onclick="filterCategory('Heart Health',this)">
+   <div class="icon">❤️</div><b>Heart Health</b>
+  </div>
+  <div class="category" onclick="filterCategory('Diabetes',this)">
+   <div class="icon">🩸</div><b>Diabetes</b>
+  </div>
+  <div class="category" onclick="filterCategory('Respiratory',this)">
+   <div class="icon">🫁</div><b>Respiratory</b>
+  </div>
+  <div class="category" onclick="filterCategory('Digestive',this)">
+   <div class="icon">🩺</div><b>Digestive</b>
+  </div>
+  <div class="category" onclick="filterCategory('Neurological',this)">
+   <div class="icon">🧠</div><b>Neurological</b>
+  </div>
+ </div>
+
+ <div class="results-head">
+  <h2>Health Conditions</h2>
+  <span id="resultCount">0 conditions</span>
+ </div>
+
+ <div class="grid" id="diseaseGrid"></div>
+
+ <div class="disclaimer">
+  <b>Medical Disclaimer:</b> This library provides general educational
+  information only. Symptoms can have many causes, and this content
+  cannot diagnose a condition or replace a qualified healthcare
+  professional. Seek medical care for concerning symptoms. For severe
+  chest pain, difficulty breathing, signs of stroke or other emergencies,
+  contact local emergency services immediately.
+ </div>
+
+</main>
+
+<div class="modal" id="diseaseModal" onclick="outsideClose(event)">
+ <div class="modal-box">
+  <button class="close" onclick="closeModal()">×</button>
+  <div id="modalContent"></div>
+ </div>
+</div>
+
+<footer>
+ <h3>MediGuide Global</h3>
+ <p>Your Digital Health Information Companion</p>
+ <p>© 2026 MediGuide Global. All rights reserved.</p>
+</footer>
+
+<script>
+const diseases=[
+ {
+  name:"Hypertension",
+  category:"Heart Health",
+  icon:"❤️",
+  description:"A condition in which blood pressure remains higher than recommended levels.",
+  symptoms:"Often has no noticeable symptoms. Some people may experience headaches, but symptoms alone cannot identify it.",
+  causes:"Risk factors include age, family history, high salt intake, inactivity and certain medical conditions.",
+  prevention:"Regular blood pressure checks, physical activity, balanced eating and reducing excess salt may help.",
+  care:"A healthcare professional can assess blood pressure and recommend lifestyle measures or treatment."
+ },
+ {
+  name:"Coronary Artery Disease",
+  category:"Heart Health",
+  icon:"🫀",
+  description:"A condition involving narrowing or blockage of the arteries supplying blood to the heart.",
+  symptoms:"Possible symptoms include chest discomfort, breathlessness and reduced exercise tolerance.",
+  causes:"Risk factors include high cholesterol, smoking, hypertension, diabetes and family history.",
+  prevention:"Avoid tobacco, manage blood pressure and cholesterol, stay active and follow medical guidance.",
+  care:"Medical evaluation is important. Chest pain or sudden severe breathlessness needs urgent attention."
+ },
+ {
+  name:"Type 2 Diabetes",
+  category:"Diabetes",
+  icon:"🩸",
+  description:"A long-term condition affecting how the body regulates blood glucose.",
+  symptoms:"Increased thirst, frequent urination, tiredness and blurred vision may occur. Some people have no symptoms.",
+  causes:"Risk factors include family history, excess body weight, inactivity and age.",
+  prevention:"Healthy eating, regular physical activity and appropriate health screening may reduce risk.",
+  care:"Diagnosis requires blood tests. Management should be planned with a qualified healthcare professional."
+ },
+ {
+  name:"Type 1 Diabetes",
+  category:"Diabetes",
+  icon:"💉",
+  description:"An autoimmune condition in which the body produces little or no insulin.",
+  symptoms:"Increased thirst, frequent urination, weight loss and fatigue may develop.",
+  causes:"The immune system attacks insulin-producing cells. It is not caused simply by eating sugar.",
+  prevention:"There is currently no established routine prevention method.",
+  care:"Requires ongoing medical care and insulin treatment as prescribed."
+ },
+ {
+  name:"Asthma",
+  category:"Respiratory",
+  icon:"🫁",
+  description:"A chronic condition in which airways become inflamed and narrowed.",
+  symptoms:"Wheezing, coughing, chest tightness and shortness of breath may occur.",
+  causes:"Triggers can include allergens, respiratory infections, smoke, exercise and cold air.",
+  prevention:"Identifying triggers and following an individualized asthma management plan may help.",
+  care:"A clinician can assess symptoms and prescribe appropriate inhaled treatment."
+ },
+ {
+  name:"Pneumonia",
+  category:"Respiratory",
+  icon:"🫁",
+  description:"An infection that causes inflammation in one or both lungs.",
+  symptoms:"Possible symptoms include cough, fever, chest pain and difficulty breathing.",
+  causes:"It can be caused by bacteria, viruses or fungi.",
+  prevention:"Vaccination where appropriate, hand hygiene and avoiding smoking may reduce risk.",
+  care:"Medical assessment is important, especially for older adults, young children and people with breathing difficulty."
+ },
+ {
+  name:"Acid Reflux",
+  category:"Digestive",
+  icon:"🩺",
+  description:"A condition in which stomach contents flow back into the oesophagus.",
+  symptoms:"Heartburn, sour taste and discomfort after meals may occur.",
+  causes:"Factors can include certain foods, large meals, smoking and other individual factors.",
+  prevention:"Smaller meals and avoiding personal triggers may help some people.",
+  care:"Persistent symptoms should be discussed with a healthcare professional."
+ },
+ {
+  name:"Migraine",
+  category:"Neurological",
+  icon:"🧠",
+  description:"A neurological condition that can cause recurring headache attacks.",
+  symptoms:"Head pain, nausea and sensitivity to light or sound may occur. Some people experience aura.",
+  causes:"Triggers vary and can include sleep changes, stress, hormonal changes and certain foods.",
+  prevention:"Keeping a symptom diary and maintaining regular sleep and meals may help identify triggers.",
+  care:"A clinician can evaluate recurring headaches and discuss appropriate treatment."
+ }
+];
+
+let activeCategory="All";
+
+function filterCategory(category,element){
+ activeCategory=category;
+ document.querySelectorAll(".category").forEach(c=>c.classList.remove("active"));
+ element.classList.add("active");
+ renderDiseases();
+}
+
+function renderDiseases(){
+ const query=document.getElementById("searchInput").value.toLowerCase().trim();
+
+ const filtered=diseases.filter(d=>{
+  const matches=(d.name+" "+d.category+" "+d.description).toLowerCase().includes(query);
+  const categoryMatch=activeCategory==="All"||d.category===activeCategory;
+  return matches&&categoryMatch;
+ });
+
+ document.getElementById("resultCount").textContent=filtered.length+" conditions";
+
+ const grid=document.getElementById("diseaseGrid");
+
+ if(filtered.length===0){
+  grid.innerHTML='<div class="empty">No matching conditions found. Try another search.</div>';
+  return;
+ }
+
+ grid.innerHTML=filtered.map(d=>`
+  <article class="card">
+   <div class="card-top">
+    <div class="card-icon">${d.icon}</div>
+    <div><h3>${d.name}</h3></div>
+   </div>
+   <span class="category-label">${d.category}</span>
+   <p>${d.description}</p>
+   <button onclick="showDetails('${d.name}')">Explore Information →</button>
+  </article>
+ `).join("");
+}
+
+function showDetails(name){
+ const d=diseases.find(item=>item.name===name);
+ if(!d)return;
+
+ document.getElementById("modalContent").innerHTML=`
+  <span class="category-label">${d.category}</span>
+  <h2>${d.icon} ${d.name}</h2>
+  <div class="detail">
+   <h4>Overview</h4>
+   <p>${d.description}</p>
+  </div>
+  <div class="detail">
+   <h4>Possible Symptoms</h4>
+   <p>${d.symptoms}</p>
+  </div>
+  <div class="detail">
+   <h4>Causes & Risk Factors</h4>
+   <p>${d.causes}</p>
+  </div>
+  <div class="detail">
+   <h4>Prevention & Risk Reduction</h4>
+   <p>${d.prevention}</p>
+  </div>
+  <div class="detail">
+   <h4>Medical Care</h4>
+   <p>${d.care}</p>
+  </div>
+  <p style="font-size:12px;color:#9a6b27;margin-top:15px">
+   Educational information only. This content is not a diagnosis or personal treatment recommendation.
+  </p>
+ `;
+ document.getElementById("diseaseModal").classList.add("show");
+}
+
+function closeModal(){
+ document.getElementById("diseaseModal").classList.remove("show");
+}
+
+function outsideClose(event){
+ if(event.target.id==="diseaseModal")closeModal();
+}
+
+renderDiseases();
+</script>
+
+</body>
+</html>
