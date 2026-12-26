@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b32">
+<title>Medicine Scanner | MediGuide Global</title>
+
+<style>
+:root{
+ --navy:#071b32;
+ --blue:#1479ed;
+ --cyan:#24c5c9;
+ --bg:#f3f7fc;
+ --text:#192e48;
+ --muted:#718198;
+ --border:#e4ebf3;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,Helvetica,sans-serif;
+ color:var(--text);
+ background:var(--bg);
+ line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+header{
+ background:white;padding:16px 6%;
+ display:flex;align-items:center;
+ justify-content:space-between;gap:15px;
+ box-shadow:0 2px 15px #071b3210;
+ position:sticky;top:0;z-index:10;
+}
+.logo{font-size:22px;font-weight:800;color:var(--navy)}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:22px}
+nav a{font-size:14px;color:#52647c;font-weight:600}
+nav a:hover{color:var(--blue)}
+.btn{
+ background:var(--blue);color:white;border:0;
+ padding:12px 20px;border-radius:9px;
+ font-weight:700;cursor:pointer;
+}
+.btn:hover{background:#075fc7}
+.hero{
+ background:linear-gradient(120deg,#071b32,#124c80,#087d91);
+ color:white;text-align:center;padding:55px 20px;
+}
+.hero h1{font-size:clamp(30px,5vw,43px);margin-bottom:10px}
+.hero p{color:#d6e6f5;max-width:620px;margin:auto}
+.container{max-width:1050px;margin:auto;padding:45px 20px}
+.scanner-layout{
+ display:grid;grid-template-columns:1fr 1fr;gap:25px;
+}
+.panel{
+ background:white;border:1px solid var(--border);
+ border-radius:17px;padding:25px;
+ box-shadow:0 5px 20px #17375b08;
+}
+.panel h2{font-size:21px;color:var(--navy);margin-bottom:7px}
+.sub{font-size:13px;color:var(--muted);margin-bottom:22px}
+.upload-area{
+ border:2px dashed #b9cce2;
+ background:#f7faff;border-radius:14px;
+ padding:35px 15px;text-align:center;
+ cursor:pointer;transition:.2s;
+}
+.upload-area:hover{border-color:var(--blue);background:#edf5ff}
+.upload-icon{font-size:53px;margin-bottom:10px}
+.upload-area h3{font-size:17px;margin-bottom:5px}
+.upload-area p{font-size:13px;color:var(--muted)}
+.upload-area .btn{display:inline-block;margin-top:16px}
+#imageInput{display:none}
+.preview-wrap{display:none;margin-top:20px}
+.preview-wrap img{
+ width:100%;max-height:320px;object-fit:contain;
+ background:#eef2f7;border-radius:12px;
+}
+.preview-actions{display:flex;gap:10px;margin-top:15px}
+.preview-actions button{flex:1}
+.secondary{
+ background:#edf3fa;color:#254361;
+ border:1px solid #dce6f1;
+ padding:11px;border-radius:9px;
+ font-weight:700;cursor:pointer;
+}
+.tips{
+ background:#f1f7ff;border:1px solid #dceaff;
+ padding:16px;border-radius:12px;margin-top:20px;
+}
+.tips h4{font-size:14px;color:#176ac3;margin-bottom:8px}
+.tips p{font-size:13px;color:#65758b;margin:5px 0}
+.result-panel{
+ margin-top:25px;display:none;
+}
+.result-title{
+ display:flex;align-items:center;gap:10px;
+ margin-bottom:16px;
+}
+.result-title .check{font-size:28px}
+.result-card{
+ border:1px solid var(--border);border-radius:13px;
+ padding:18px;margin-bottom:12px;
+}
+.result-card h3{color:var(--navy);font-size:18px;margin-bottom:7px}
+.result-card p{font-size:13px;color:#64758b}
+.status{
+ display:inline-block;background:#fff4d9;color:#8a6718;
+ border-radius:20px;padding:5px 11px;font-size:11px;
+ font-weight:700;margin-bottom:10px;
+}
+.loading{
+ display:none;text-align:center;padding:25px;
+ color:#1479ed;font-weight:700;
+}
+.spinner{
+ width:35px;height:35px;border:4px solid #dceaff;
+ border-top-color:var(--blue);border-radius:50%;
+ animation:spin .8s linear infinite;margin:0 auto 12px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.warning{
+ background:#fff8e9;border:1px solid #f1dfb8;
+ color:#765b27;padding:17px;border-radius:12px;
+ margin-top:25px;font-size:13px;
+}
+footer{
+ background:#06172a;color:#b9c8d9;
+ text-align:center;padding:35px 15px;margin-top:35px;
+}
+footer h3{color:white}
+footer p{font-size:13px;margin-top:10px}
+@media(max-width:750px){
+ header{flex-wrap:wrap}
+ nav{width:100%;overflow:auto;gap:15px;order:3}
+ nav a{white-space:nowrap}
+ .scanner-layout{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a href="index.html" class="logo">MediGuide<span> Global</span></a>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="medicine.html">Medicine Search</a>
+  <a href="scanner.html">Scanner</a>
+  <a href="index.html#pricing">Plans</a>
+ </nav>
+ <a href="index.html#account" class="btn">Login</a>
+</header>
+
+<section class="hero">
+ <h1>📷 Medicine Photo Scanner</h1>
+ <p>Upload a medicine package image to preview it and explore a future image-based medicine identification service.</p>
+</section>
+
+<main class="container">
+
+ <div class="scanner-layout">
+
+  <div class="panel">
+   <h2>Upload Medicine Image</h2>
+   <p class="sub">Choose a clear photo of the medicine packaging or label.</p>
+
+   <label class="upload-area" for="imageInput">
+    <div class="upload-icon">📦</div>
+    <h3>Upload Medicine Photo</h3>
+    <p>JPG, PNG or WEBP image</p>
+    <span class="btn">Choose Image</span>
+   </label>
+
+   <input type="file" id="imageInput" accept="image/*" capture="environment">
+
+   <div class="preview-wrap" id="previewWrap">
+    <h3 style="font-size:15px;margin-bottom:10px">Image Preview</h3>
+    <img id="previewImage" alt="Uploaded medicine preview">
+
+    <div class="preview-actions">
+     <button class="secondary" onclick="resetScanner()">Remove</button>
+     <button class="btn" onclick="analyzeImage()">Analyze Image</button>
+    </div>
+   </div>
+
+   <div class="tips">
+    <h4>📌 Tips for a Clear Scan</h4>
+    <p>✓ Keep the medicine package in good light.</p>
+    <p>✓ Make sure the medicine name is visible.</p>
+    <p>✓ Avoid blurry or cropped photographs.</p>
+    <p>✓ Include the label and packaging details.</p>
+   </div>
+  </div>
+
+  <div class="panel">
+   <h2>How It Works</h2>
+   <p class="sub">The planned medicine image identification workflow.</p>
+
+   <div style="padding:15px 0;border-bottom:1px solid #e8edf4">
+    <h3>📷 01. Capture Image</h3>
+    <p style="font-size:13px;color:#718198">Take a photo or upload an existing medicine image.</p>
+   </div>
+
+   <div style="padding:18px 0;border-bottom:1px solid #e8edf4">
+    <h3>🔍 02. Image Processing</h3>
+    <p style="font-size:13px;color:#718198">The future backend will process the uploaded image.</p>
+   </div>
+
+   <div style="padding:18px 0;border-bottom:1px solid #e8edf4">
+    <h3>💊 03. Medicine Information</h3>
+    <p style="font-size:13px;color:#718198">Verified database information will be shown when available.</p>
+   </div>
+
+   <div style="padding:18px 0">
+    <h3>📋 04. Review Details</h3>
+    <p style="font-size:13px;color:#718198">Review packaging details and consult a pharmacist when needed.</p>
+   </div>
+  </div>
+
+ </div>
+
+ <div class="loading" id="loading">
+  <div class="spinner"></div>
+  Preparing your image preview...
+ </div>
+
+ <div class="panel result-panel" id="resultPanel">
+  <div class="result-title">
+   <span class="check">📋</span>
+   <div>
+    <h2>Image Preview Ready</h2>
+    <p class="sub" style="margin:0">Demo mode — no medicine identification has been performed.</p>
+   </div>
+  </div>
+
+  <div class="result-card">
+   <span class="status">DEMO ONLY</span>
+   <h3>Image uploaded successfully</h3>
+   <p id="fileName">Uploaded image</p>
+  </div>
+
+  <div class="result-card">
+   <h3>Medicine Identification</h3>
+   <p>No medicine name has been detected. AI image recognition and verified medicine database integration will be added in a later development stage.</p>
+  </div>
+
+  <div class="result-card">
+   <h3>Next Step</h3>
+   <p>Check the printed medicine name and packaging with a qualified pharmacist. Do not use an image preview to identify or take a medicine.</p>
+  </div>
+ </div>
+
+ <div class="warning">
+  <b>Medical Safety Notice:</b> This page currently provides image upload and preview only. It does not identify medicines, verify authenticity, determine dosage or provide medical advice. Never consume an unknown medicine based on an image.
+ </div>
+
+</main>
+
+<footer>
+ <h3>MediGuide Global</h3>
+ <p>Your Digital Health Information Companion</p>
+ <p>© 2026 MediGuide Global. All rights reserved.</p>
+</footer>
+
+<script>
+const input=document.getElementById("imageInput");
+const preview=document.getElementById("previewImage");
+const previewWrap=document.getElementById("previewWrap");
+const resultPanel=document.getElementById("resultPanel");
+const loading=document.getElementById("loading");
+
+let selectedFile=null;
+let imageURL=null;
+
+input.addEventListener("change",function(){
+ const file=this.files[0];
+
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  alert("Please select a valid image file.");
+  input.value="";
+  return;
+ }
+
+ if(file.size>10*1024*1024){
+  alert("Image size must be less than 10 MB.");
+  input.value="";
+  return;
+ }
+
+ selectedFile=file;
+
+ if(imageURL)URL.revokeObjectURL(imageURL);
+
+ imageURL=URL.createObjectURL(file);
+ preview.src=imageURL;
+ previewWrap.style.display="block";
+ resultPanel.style.display="none";
+
+ document.getElementById("fileName").textContent=file.name;
+});
+
+function analyzeImage(){
+ if(!selectedFile){
+  alert("Please upload an image first.");
+  return;
+ }
+
+ resultPanel.style.display="none";
+ loading.style.display="block";
+
+ setTimeout(()=>{
+  loading.style.display="none";
+  resultPanel.style.display="block";
+  resultPanel.scrollIntoView({behavior:"smooth",block:"start"});
+ },900);
+}
+
+function resetScanner(){
+ if(imageURL){
+  URL.revokeObjectURL(imageURL);
+  imageURL=null;
+ }
+
+ selectedFile=null;
+ input.value="";
+ preview.src="";
+ previewWrap.style.display="none";
+ resultPanel.style.display="none";
+ loading.style.display="none";
+}
+</script>
+
+</body>
+</html>
