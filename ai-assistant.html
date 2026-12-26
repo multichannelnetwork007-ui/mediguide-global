@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b32">
+<title>AI Health Assistant | MediGuide Global</title>
+
+<style>
+:root{
+ --navy:#071b32;
+ --blue:#1479ed;
+ --cyan:#24c5c9;
+ --bg:#f3f7fc;
+ --text:#192e48;
+ --muted:#718198;
+ --border:#e4ebf3;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,Helvetica,sans-serif;
+ color:var(--text);background:var(--bg);
+ line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+header{
+ background:white;padding:16px 6%;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;box-shadow:0 2px 15px #071b3210;
+ position:sticky;top:0;z-index:10;
+}
+.logo{font-size:22px;font-weight:800;color:var(--navy)}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:20px}
+nav a{font-size:14px;color:#52647c;font-weight:600}
+nav a:hover{color:var(--blue)}
+.btn{
+ background:var(--blue);color:white;border:0;
+ padding:12px 20px;border-radius:9px;
+ font-weight:700;cursor:pointer;
+}
+.hero{
+ background:linear-gradient(120deg,#071b32,#124c80,#087d91);
+ color:white;text-align:center;padding:37px 15px;
+}
+.hero h1{font-size:clamp(27px,4vw,38px);margin-bottom:7px}
+.hero p{color:#d6e6f5;font-size:14px}
+.container{
+ max-width:1200px;margin:30px auto;padding:0 18px;
+}
+.chat-layout{
+ display:grid;grid-template-columns:260px 1fr;
+ gap:20px;min-height:660px;
+}
+.sidebar{
+ background:white;border:1px solid var(--border);
+ border-radius:15px;padding:18px;
+}
+.new-chat{
+ width:100%;padding:12px;background:var(--blue);
+ color:white;border:0;border-radius:9px;
+ font-weight:700;cursor:pointer;margin-bottom:20px;
+}
+.sidebar h4{font-size:13px;color:var(--muted);margin-bottom:12px}
+.history-item{
+ padding:11px;border-radius:8px;font-size:13px;
+ color:#52647c;cursor:pointer;margin-bottom:5px;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.history-item:hover{background:#eef5ff;color:var(--blue)}
+.chat-panel{
+ background:white;border:1px solid var(--border);
+ border-radius:15px;display:flex;flex-direction:column;
+ min-height:660px;overflow:hidden;
+}
+.chat-top{
+ padding:17px 22px;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;gap:12px;
+}
+.ai-avatar{
+ width:43px;height:43px;border-radius:13px;
+ display:grid;place-items:center;background:#e9f3ff;
+ font-size:24px;
+}
+.chat-top h3{font-size:16px;color:var(--navy)}
+.chat-top p{font-size:11px;color:#159b72}
+.chat-body{
+ flex:1;padding:25px;overflow:auto;max-height:520px;
+ background:#fbfcfe;
+}
+.welcome{text-align:center;max-width:600px;margin:40px auto}
+.welcome-icon{
+ width:75px;height:75px;margin:auto auto 15px;
+ border-radius:22px;background:#eaf3ff;
+ display:grid;place-items:center;font-size:37px;
+}
+.welcome h2{font-size:25px;color:var(--navy);margin-bottom:8px}
+.welcome p{font-size:14px;color:var(--muted)}
+.suggestions{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;margin-top:25px;text-align:left;
+}
+.suggestion{
+ background:white;border:1px solid var(--border);
+ border-radius:11px;padding:13px;cursor:pointer;
+ font-size:13px;color:#40536d;transition:.2s;
+}
+.suggestion:hover{border-color:var(--blue);background:#f2f7ff}
+.suggestion span{display:block;font-size:20px;margin-bottom:5px}
+.message{
+ max-width:82%;padding:13px 16px;border-radius:13px;
+ margin-bottom:15px;font-size:14px;white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.message.user{
+ background:var(--blue);color:white;margin-left:auto;
+ border-bottom-right-radius:3px;
+}
+.message.ai{
+ background:white;border:1px solid var(--border);
+ color:#33455e;margin-right:auto;
+ border-bottom-left-radius:3px;
+}
+.message-label{
+ display:block;font-size:10px;color:var(--muted);
+ margin-bottom:5px;font-weight:700;
+}
+.chat-input-area{
+ padding:17px 20px;border-top:1px solid var(--border);
+ background:white;
+}
+.input-wrap{
+ display:flex;gap:10px;align-items:flex-end;
+ border:1px solid #dce5ef;border-radius:12px;
+ padding:8px;background:#fff;
+}
+.input-wrap textarea{
+ flex:1;border:0;outline:0;resize:none;
+ font-family:inherit;font-size:14px;
+ padding:9px;max-height:120px;min-height:42px;
+}
+.send-btn{
+ background:var(--blue);color:white;border:0;
+ border-radius:9px;width:43px;height:43px;
+ cursor:pointer;font-size:20px;
+}
+.send-btn:disabled{opacity:.5;cursor:not-allowed}
+.input-note{
+ text-align:center;font-size:11px;color:#91a0b2;margin-top:9px;
+}
+.typing{font-size:13px;color:var(--muted);margin-bottom:15px}
+.dot{
+ display:inline-block;width:6px;height:6px;
+ background:var(--blue);border-radius:50%;
+ margin:0 2px;animation:blink .8s infinite alternate;
+}
+.dot:nth-child(2){animation-delay:.2s}
+.dot:nth-child(3){animation-delay:.4s}
+@keyframes blink{to{opacity:.2;transform:translateY(-3px)}}
+.disclaimer{
+ max-width:1200px;margin:20px auto 35px;
+ padding:16px 20px;background:#fff8e9;
+ border:1px solid #f1dfb8;border-radius:11px;
+ color:#765b27;font-size:12px;
+}
+footer{
+ background:#06172a;color:#b9c8d9;
+ padding:30px;text-align:center;
+}
+footer h3{color:white}
+footer p{font-size:13px;margin-top:8px}
+@media(max-width:800px){
+ header{flex-wrap:wrap}
+ nav{width:100%;order:3;overflow:auto;gap:15px}
+ nav a{white-space:nowrap}
+ .chat-layout{grid-template-columns:1fr}
+ .sidebar{display:none}
+ .chat-panel{min-height:650px}
+ .chat-body{max-height:480px}
+}
+@media(max-width:500px){
+ .container{padding:0 9px}
+ .suggestions{grid-template-columns:1fr}
+ .chat-body{padding:15px}
+ .message{max-width:94%}
+ .chat-panel{min-height:620px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a href="index.html" class="logo">MediGuide<span> Global</span></a>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="medicine.html">Medicines</a>
+  <a href="scanner.html">Scanner</a>
+  <a href="diseases.html">Diseases</a>
+  <a href="ai-assistant.html">AI Assistant</a>
+ </nav>
+ <a href="index.html#account" class="btn">Login</a>
+</header>
+
+<section class="hero">
+ <h1>🤖 AI Health Assistant</h1>
+ <p>Your digital health information companion</p>
+</section>
+
+<main class="container">
+
+<div class="chat-layout">
+
+ <aside class="sidebar">
+  <button class="new-chat" onclick="newChat()">＋ New Conversation</button>
+  <h4>RECENT CONVERSATIONS</h4>
+  <div id="historyList">
+   <div class="history-item">Welcome to MediGuide AI</div>
+  </div>
+  <div style="margin-top:30px;padding:13px;background:#f1f7ff;border-radius:10px">
+   <b style="font-size:13px;color:#176ac3">MediGuide AI</b>
+   <p style="font-size:12px;color:#718198;margin-top:5px">
+    This is a demonstration interface. Live AI service is not connected yet.
+   </p>
+  </div>
+ </aside>
+
+ <section class="chat-panel">
+
+  <div class="chat-top">
+   <div class="ai-avatar">🤖</div>
+   <div>
+    <h3>MediGuide AI Assistant</h3>
+    <p>● Demo Mode — Live AI not connected</p>
+   </div>
+  </div>
+
+  <div class="chat-body" id="chatBody">
+
+   <div class="welcome" id="welcome">
+    <div class="welcome-icon">🩺</div>
+    <h2>Hello! How can I help you?</h2>
+    <p>Ask general educational questions about health, medicines and wellness.</p>
+
+    <div class="suggestions">
+     <button class="suggestion" onclick="useSuggestion('What is blood pressure?')">
+      <span>❤️</span>
+      What is blood pressure?
+     </button>
+     <button class="suggestion" onclick="useSuggestion('What is the difference between viral and bacterial infections?')">
+      <span>🦠</span>
+      Viral vs bacterial infections
+     </button>
+     <button class="suggestion" onclick="useSuggestion('What is diabetes?')">
+      <span>🩸</span>
+      Explain diabetes
+     </button>
+     <button class="suggestion" onclick="useSuggestion('How can I maintain a healthy lifestyle?')">
+      <span>🌿</span>
+      Healthy lifestyle tips
+     </button>
+    </div>
+   </div>
+
+  </div>
+
+  <div class="chat-input-area">
+   <div class="input-wrap">
+    <textarea id="userInput" rows="1"
+     placeholder="Ask your health-related question..."
+     onkeydown="handleKey(event)"
+     oninput="autoResize(this)"></textarea>
+    <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+   </div>
+   <p class="input-note">Demo responses only · Not a medical diagnosis or treatment service</p>
+  </div>
+
+ </section>
+</div>
+
+<div class="disclaimer">
+ <b>Medical Safety Notice:</b> This demonstration does not connect to a live AI model.
+ It cannot diagnose diseases, prescribe medicines or recommend personal dosages.
+ Always consult a qualified healthcare professional for medical advice.
+ For emergencies, contact local emergency services.
+</div>
+
+</main>
+
+<footer>
+ <h3>MediGuide Global</h3>
+ <p>Your Digital Health Information Companion</p>
+ <p>© 2026 MediGuide Global. All rights reserved.</p>
+</footer>
+
+<script>
+const chatBody=document.getElementById("chatBody");
+const input=document.getElementById("userInput");
+const sendBtn=document.getElementById("sendBtn");
+const welcome=document.getElementById("welcome");
+const historyList=document.getElementById("historyList");
+
+let conversations=[];
+let currentMessages=[];
+let busy=false;
+
+function autoResize(el){
+ el.style.height="auto";
+ el.style.height=Math.min(el.scrollHeight,120)+"px";
+}
+
+function handleKey(event){
+ if(event.key==="Enter"&&!event.shiftKey){
+  event.preventDefault();
+  sendMessage();
+ }
+}
+
+function useSuggestion(text){
+ input.value=text;
+ sendMessage();
+}
+
+function addMessage(role,text){
+ const div=document.createElement("div");
+ div.className="message "+role;
+
+ const label=document.createElement("span");
+ label.className="message-label";
+ label.textContent=role==="user"?"YOU":"MEDIGUIDE AI";
+
+ const content=document.createElement("div");
+ content.textContent=text;
+
+ div.appendChild(label);
+ div.appendChild(content);
+ chatBody.appendChild(div);
+ chatBody.scrollTop=chatBody.scrollHeight;
+}
+
+function getDemoResponse(question){
+ const q=question.toLowerCase();
+
+ if(q.includes("blood pressure")||q.includes("hypertension")){
+  return "Blood pressure is the force of blood pushing against artery walls. It is measured using two numbers: systolic and diastolic pressure. A healthcare professional can help interpret your readings. This is general educational information, not a personal assessment.";
+ }
+
+ if(q.includes("diabetes")||q.includes("sugar")){
+  return "Diabetes is a group of conditions that affect how the body regulates blood glucose. Common types include type 1 and type 2 diabetes. Diagnosis requires appropriate blood tests and professional evaluation.";
+ }
+
+ if(q.includes("viral")||q.includes("bacterial")){
+  return "Viruses and bacteria are different types of microorganisms. Antibiotics treat certain bacterial infections, not viral infections. A healthcare professional can help determine whether testing or treatment is needed.";
+ }
+
+ if(q.includes("healthy")||q.includes("lifestyle")){
+  return "General wellness habits include balanced nutrition, regular physical activity, adequate sleep, avoiding tobacco and attending appropriate health check-ups. Individual needs vary.";
+ }
+
+ if(q.includes("medicine")||q.includes("tablet")||q.includes("dose")){
+  return "Medicine choice and dosage depend on factors such as age, medical history, other medicines and the condition being treated. I cannot recommend a personal medicine or dose. Please consult a qualified doctor or pharmacist.";
+ }
+
+ return "Thanks for your question. This MediGuide AI page is currently in demo mode, so it cannot generate a personalized or medically verified answer. The live AI service will be integrated through a secure backend in a later development stage. For personal medical concerns, please consult a qualified healthcare professional.";
+}
+
+function sendMessage(){
+ const text=input.value.trim();
+
+ if(!text||busy)return;
+
+ busy=true;
+ sendBtn.disabled=true;
+
+ if(welcome)welcome.style.display="none";
+
+ addMessage("user",text);
+ currentMessages.push({role:"user",text:text});
+
+ input.value="";
+ input.style.height="42px";
+
+ const typing=document.createElement("div");
+ typing.className="typing";
+ typing.innerHTML='MediGuide AI is preparing a demo response <span class="dot"></span><span class="dot"></span><span class="dot"></span>';
+ chatBody.appendChild(typing);
+ chatBody.scrollTop=chatBody.scrollHeight;
+
+ setTimeout(()=>{
+  typing.remove();
+
+  const response=getDemoResponse(text);
+  addMessage("ai",response);
+  currentMessages.push({role:"ai",text:response});
+
+  busy=false;
+  sendBtn.disabled=false;
+  updateHistory(text);
+ },900);
+}
+
+function updateHistory(text){
+ const title=text.length>28?text.slice(0,28)+"...":text;
+ const item=document.createElement("div");
+ item.className="history-item";
+ item.textContent=title;
+ item.title=title;
+ item.onclick=()=>alert("Conversation history is currently temporary and will reset when the page reloads.");
+ historyList.prepend(item);
+}
+
+function newChat(){
+ currentMessages=[];
+ chatBody.innerHTML="";
+ chatBody.appendChild(welcome);
+ welcome.style.display="block";
+ historyList.innerHTML='<div class="history-item">New Conversation</div>';
+ input.value="";
+}
+</script>
+
+</body>
+</html>
