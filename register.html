@@ -5,193 +5,311 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Create Account | MediGuide Global</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{
- font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#e7f8f6,#edf3ff);
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:25px;
- color:#17383e;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#eaf5fa,#f5f8fc);
+min-height:100vh;
+color:#263247;
 }
-.wrapper{
- width:100%;max-width:1050px;
- display:grid;grid-template-columns: .9fr 1.1fr;
- background:#fff;border-radius:22px;overflow:hidden;
- box-shadow:0 18px 55px #12343b18;
+nav{
+background:white;
+padding:17px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 2px 12px #0000000b;
 }
-.left{
- background:linear-gradient(145deg,#087f8c,#07515e);
- color:white;padding:55px 40px;
- display:flex;flex-direction:column;justify-content:center;
+.logo{font-size:21px;font-weight:bold;color:#087e9b}
+nav a{color:#087e9b;text-decoration:none;font-size:14px}
+.container{
+min-height:calc(100vh - 65px);
+display:flex;
+justify-content:center;
+align-items:center;
+padding:35px 15px;
 }
-.logo{font-size:25px;font-weight:800;margin-bottom:55px}
-.logo span{color:#a5f2e8}
-.left h1{font-size:36px;line-height:1.2;margin-bottom:18px}
-.left p{font-size:15px;line-height:1.8;color:#d9eeee}
-.benefits{margin-top:30px}
-.benefits div{margin:17px 0;font-size:14px}
-.right{padding:42px 48px}
-.right h2{font-size:28px;margin-bottom:7px}
-.subtitle{font-size:14px;color:#809195;margin-bottom:25px}
-label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
-.field{margin-bottom:17px}
-.input{
- width:100%;padding:13px;
- border:1px solid #dce7e8;border-radius:9px;
- font-size:14px;outline:none;background:#fbfdfd;
+.card{
+width:100%;
+max-width:480px;
+background:white;
+padding:35px;
+border-radius:17px;
+box-shadow:0 12px 40px #153b5512;
 }
-.input:focus{border-color:#087f8c;box-shadow:0 0 0 3px #087f8c15}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+h1{text-align:center;color:#123e5a;font-size:27px;margin-bottom:8px}
+.subtitle{text-align:center;color:#78869a;font-size:14px;margin-bottom:27px}
+.form-group{margin-bottom:16px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+input{
+width:100%;
+padding:13px;
+border:1px solid #dce3eb;
+border-radius:8px;
+font-size:14px;
+outline:none;
+}
+input:focus{border-color:#087e9b;box-shadow:0 0 0 3px #087e9b1a}
 .password-box{position:relative}
-.password-box .input{padding-right:60px}
+.password-box input{padding-right:75px}
 .show{
- position:absolute;right:12px;top:50%;
- transform:translateY(-50%);
- background:none;border:0;color:#087f8c;
- font-weight:bold;cursor:pointer;
+position:absolute;right:12px;top:13px;
+font-size:12px;color:#087e9b;
+cursor:pointer;font-weight:bold;
 }
 .terms{
- display:flex;align-items:flex-start;gap:9px;
- font-size:12px;color:#657a7e;line-height:1.5;
- margin:20px 0;
+display:flex;gap:9px;align-items:flex-start;
+font-size:13px;color:#64748b;margin:18px 0;
 }
-.terms input{margin-top:3px}
-.terms a,.login a{color:#087f8c;font-weight:bold}
-.submit{
- width:100%;padding:15px;border:0;border-radius:9px;
- background:#087f8c;color:white;font-size:15px;
- font-weight:bold;cursor:pointer;
+.terms input{width:auto;margin-top:3px}
+.terms a{color:#087e9b}
+button{
+width:100%;padding:14px;border:0;border-radius:8px;
+background:#087e9b;color:white;font-size:15px;
+font-weight:bold;cursor:pointer;
 }
-.submit:hover{background:#066570}
-.message{font-size:13px;margin-top:12px;min-height:18px}
-.login{text-align:center;font-size:14px;color:#718589;margin-top:22px}
-.back{text-align:center;margin-top:23px;font-size:13px}
-.back a{color:#087f8c;font-weight:bold;text-decoration:none}
-@media(max-width:750px){
- .wrapper{grid-template-columns:1fr;max-width:480px}
- .left{padding:27px}
- .logo{margin-bottom:20px}
- .left h1{font-size:25px}
- .benefits{display:none}
- .right{padding:30px 24px}
-}
-@media(max-width:400px){.two{grid-template-columns:1fr;gap:0}}
+button:disabled{opacity:.6;cursor:not-allowed}
+button:hover{background:#06647e}
+#status{font-size:13px;text-align:center;margin-top:15px;line-height:1.5}
+.login{text-align:center;margin-top:22px;font-size:14px;color:#64748b}
+.login a{color:#087e9b;text-decoration:none;font-weight:bold}
+footer{text-align:center;padding:20px;color:#8491a2;font-size:12px}
+@media(max-width:480px){.card{padding:25px 20px}}
 </style>
 </head>
+
 <body>
 
-<div class="wrapper">
+<nav>
+<div class="logo">MediGuide Global</div>
+<a href="index.html">Back to Home</a>
+</nav>
 
- <div class="left">
-  <div class="logo">MediGuide <span>Global</span></div>
-  <h1>Create Your Account Today.</h1>
-  <p>Join MediGuide Global and explore a smarter way to access healthcare information and everyday health organisation tools.</p>
-  <div class="benefits">
-   <div>✓ Personal user dashboard</div>
-   <div>✓ Medicine information tools</div>
-   <div>✓ Medicine reminder interface</div>
-   <div>✓ Subscription management</div>
-  </div>
- </div>
+<div class="container">
+<div class="card">
 
- <div class="right">
-  <h2>Create Account</h2>
-  <p class="subtitle">Enter your details to get started.</p>
+<h1>Create Your Account</h1>
+<p class="subtitle">Join MediGuide Global and manage your health information.</p>
 
-  <form id="registerForm">
-   <div class="field">
-    <label for="name">Full Name</label>
-    <input class="input" id="name" type="text" placeholder="Enter your full name" required maxlength="80">
-   </div>
+<form id="registerForm">
 
-   <div class="field">
-    <label for="email">Email Address</label>
-    <input class="input" id="email" type="email" placeholder="Enter your email address" required>
-   </div>
-
-   <div class="field">
-    <label for="mobile">Mobile Number</label>
-    <input class="input" id="mobile" type="tel" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required>
-   </div>
-
-   <div class="two">
-    <div class="field">
-     <label for="password">Password</label>
-     <div class="password-box">
-      <input class="input" id="password" type="password" placeholder="Create password" minlength="8" required>
-      <button type="button" class="show" data-target="password">Show</button>
-     </div>
-    </div>
-    <div class="field">
-     <label for="confirm">Confirm Password</label>
-     <div class="password-box">
-      <input class="input" id="confirm" type="password" placeholder="Confirm password" minlength="8" required>
-      <button type="button" class="show" data-target="confirm">Show</button>
-     </div>
-    </div>
-   </div>
-
-   <label class="terms">
-    <input type="checkbox" id="agree" required>
-    <span>I agree to the <a href="terms.html">Terms & Conditions</a> and <a href="privacy.html">Privacy Policy</a> of MediGuide Global.</span>
-   </label>
-
-   <button class="submit" type="submit">Create My Account →</button>
-   <p class="message" id="message"></p>
-  </form>
-
-  <div class="login">
-   Already have an account? <a href="login.html">Login here</a>
-  </div>
-
-  <div class="back">
-   <a href="index.html">← Back to Homepage</a>
-  </div>
- </div>
-
+<div class="form-group">
+<label for="name">Full Name</label>
+<input type="text" id="name" placeholder="Enter your full name" required>
 </div>
 
-<script>
-document.querySelectorAll(".show").forEach(button=>{
- button.addEventListener("click",()=>{
-  const field=document.getElementById(button.dataset.target);
-  if(field.type==="password"){
-   field.type="text";
-   button.textContent="Hide";
-  }else{
-   field.type="password";
-   button.textContent="Show";
-  }
- });
+<div class="form-group">
+<label for="email">Email Address</label>
+<input type="email" id="email" placeholder="Enter your email address" required>
+</div>
+
+<div class="form-group">
+<label for="mobile">Mobile Number</label>
+<input type="tel" id="mobile" placeholder="Enter your mobile number"
+pattern="[0-9]{10}" maxlength="10" required>
+</div>
+
+<div class="form-group">
+<label for="country">Country</label>
+<input type="text" id="country" value="India" required>
+</div>
+
+<div class="form-group">
+<label for="password">Password</label>
+<div class="password-box">
+<input type="password" id="password" placeholder="Minimum 6 characters" minlength="6" required>
+<span class="show" onclick="togglePassword('password',this)">SHOW</span>
+</div>
+</div>
+
+<div class="form-group">
+<label for="confirmPassword">Confirm Password</label>
+<div class="password-box">
+<input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+<span class="show" onclick="togglePassword('confirmPassword',this)">SHOW</span>
+</div>
+</div>
+
+<div class="terms">
+<input type="checkbox" id="agree" required>
+<label for="agree" style="font-weight:normal">
+I agree to the <a href="terms.html" target="_blank">Terms & Conditions</a>
+and <a href="privacy.html" target="_blank">Privacy Policy</a>.
+</label>
+</div>
+
+<button type="submit" id="registerBtn">Create Account</button>
+
+<p id="status" aria-live="polite"></p>
+
+</form>
+
+<div class="login">
+Already have an account? <a href="login.html">Login</a>
+</div>
+
+</div>
+</div>
+
+<footer>
+© 2026 MediGuide Global. All rights reserved.
+</footer>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+getAuth,
+createUserWithEmailAndPassword,
+updateProfile
+}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+getFirestore,
+doc,
+setDoc,
+serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+// FIREBASE CONFIGURATION
+const firebaseConfig = {
+apiKey: "AIzaSyCt2haXRAL8YQ6mXA5SJTtC8Fm49ZdOhHiM",
+authDomain: "mediguide-global.firebaseapp.com",
+projectId: "mediguide-global",
+storageBucket: "mediguide-global.firebasestorage.app",
+messagingSenderId: "491849692789",
+appId: "1:491849692789:web:fe40513da3474b796aea3c",
+measurementId: "G-R0E2536M76"
+};
+
+// INITIALIZE FIREBASE
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// PASSWORD VISIBILITY
+window.togglePassword = function(id,element){
+const field=document.getElementById(id);
+if(field.type==="password"){
+field.type="text";
+element.textContent="HIDE";
+}else{
+field.type="password";
+element.textContent="SHOW";
+}
+};
+
+// REGISTER USER
+document.getElementById("registerForm")
+.addEventListener("submit",async function(e){
+
+e.preventDefault();
+
+const name=document.getElementById("name").value.trim();
+const email=document.getElementById("email").value.trim().toLowerCase();
+const mobile=document.getElementById("mobile").value.trim();
+const country=document.getElementById("country").value.trim();
+const password=document.getElementById("password").value;
+const confirmPassword=document.getElementById("confirmPassword").value;
+const agree=document.getElementById("agree").checked;
+
+const status=document.getElementById("status");
+const button=document.getElementById("registerBtn");
+
+status.style.color="#dc2626";
+
+if(password.length<6){
+status.textContent="Password must contain at least 6 characters.";
+return;
+}
+
+if(password!==confirmPassword){
+status.textContent="Passwords do not match.";
+return;
+}
+
+if(!/^[0-9]{10}$/.test(mobile)){
+status.textContent="Enter a valid 10-digit mobile number.";
+return;
+}
+
+if(!agree){
+status.textContent="Please accept Terms & Conditions.";
+return;
+}
+
+button.disabled=true;
+button.textContent="Creating Account...";
+status.textContent="Please wait...";
+
+let credential;
+
+try{
+
+// CREATE FIREBASE AUTH ACCOUNT
+credential=await createUserWithEmailAndPassword(
+auth,email,password
+);
+
+const user=credential.user;
+
+// UPDATE AUTH PROFILE
+await updateProfile(user,{
+displayName:name
 });
 
-document.getElementById("registerForm").addEventListener("submit",function(e){
- e.preventDefault();
-
- const password=document.getElementById("password").value;
- const confirm=document.getElementById("confirm").value;
- const message=document.getElementById("message");
-
- if(password!==confirm){
-  message.style.color="#c0392b";
-  message.textContent="Passwords do not match.";
-  return;
- }
-
- if(password.length<8){
-  message.style.color="#c0392b";
-  message.textContent="Password must be at least 8 characters.";
-  return;
- }
-
- message.style.color="#087f8c";
- message.textContent="Registration interface is ready. Firebase account creation will be connected in the next development stage.";
+// SAVE USER PROFILE IN FIRESTORE
+await setDoc(doc(db,"users",user.uid),{
+uid:user.uid,
+name:name,
+email:email,
+mobile:mobile,
+country:country,
+plan:"Free",
+createdAt:serverTimestamp()
 });
+
+status.style.color="#15803d";
+status.textContent="Account created successfully! Opening dashboard...";
+
+setTimeout(()=>{
+window.location.href="dashboard.html";
+},1200);
+
+}catch(error){
+
+console.error("Registration error:",error);
+
+if(credential && auth.currentUser?.uid===credential.user.uid){
+// Auth account exists but profile saving failed.
+// Do not delete the account automatically.
+status.textContent=
+"Your account was created, but profile saving failed. Please contact support before trying again.";
+}else if(error.code==="auth/email-already-in-use"){
+status.textContent="This email is already registered. Please login.";
+}else if(error.code==="auth/invalid-email"){
+status.textContent="Please enter a valid email address.";
+}else if(error.code==="auth/weak-password"){
+status.textContent="Please choose a stronger password.";
+}else if(error.code==="permission-denied"){
+status.textContent="Database permission denied. Please check Firestore Security Rules.";
+}else{
+status.textContent="Registration failed: "+(error.message || "Please try again.");
+}
+
+button.disabled=false;
+button.textContent="Create Account";
+
+}
+
+});
+
 </script>
-
 </body>
 </html>
