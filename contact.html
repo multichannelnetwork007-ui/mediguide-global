@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | MediGuide Global</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#263247;line-height:1.6}
+nav{background:#fff;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #0000000b}
+.logo{font-size:21px;font-weight:bold;color:#087e9b}
+nav a{color:#34445b;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{background:linear-gradient(120deg,#063b70,#087e9b);color:white;text-align:center;padding:55px 20px}
+.hero h1{font-size:34px;margin-bottom:10px}
+.hero p{color:#dceef7}
+.container{max-width:1050px;margin:40px auto;padding:0 18px}
+.layout{display:grid;grid-template-columns:0.85fr 1.4fr;gap:25px}
+.card{background:white;padding:28px;border-radius:15px;box-shadow:0 8px 30px #1d355710}
+h2{color:#075985;font-size:21px;margin-bottom:18px}
+.info-item{padding:16px 0;border-bottom:1px solid #edf1f5}
+.info-item:last-child{border:0}
+.info-item strong{display:block;color:#34445b;margin-bottom:4px}
+.info-item p{font-size:14px;color:#718096}
+.form-group{margin-bottom:17px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:7px;color:#34445b}
+input,select,textarea{width:100%;padding:13px;border:1px solid #dce3eb;border-radius:8px;font-size:14px;font-family:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#0789a5;box-shadow:0 0 0 3px #0789a51a}
+textarea{height:125px;resize:vertical}
+button{width:100%;border:0;border-radius:8px;background:#087e9b;color:white;padding:14px;font-size:15px;font-weight:bold;cursor:pointer}
+button:hover{background:#06647e}
+.note{background:#eaf7fb;color:#35677a;padding:14px;border-radius:8px;font-size:13px;margin-top:17px}
+footer{text-align:center;padding:30px 15px;color:#78869a;font-size:13px}
+footer a{color:#087e9b;text-decoration:none;margin:0 8px}
+@media(max-width:700px){
+nav{flex-wrap:wrap;gap:12px}
+nav div:last-child{display:flex;flex-wrap:wrap;gap:10px}
+nav a{margin:0}
+.layout{grid-template-columns:1fr}
+.hero h1{font-size:27px}
+.card{padding:22px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">MediGuide Global</div>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>Contact Us</h1>
+  <p>We're here to help. Send us your questions or concerns.</p>
+</section>
+
+<div class="container">
+<div class="layout">
+
+<div class="card">
+<h2>Get in Touch</h2>
+
+<div class="info-item">
+<strong>Platform</strong>
+<p>MediGuide Global</p>
+</div>
+
+<div class="info-item">
+<strong>Contact Person</strong>
+<p>Prem Chandra</p>
+</div>
+
+<div class="info-item">
+<strong>Customer Support</strong>
+<p>For account, technical and general support queries.</p>
+</div>
+
+<div class="info-item">
+<strong>Subscription & Payment</strong>
+<p>For plan upgrades, payment verification and subscription concerns.</p>
+</div>
+
+<div class="info-item">
+<strong>Refund Requests</strong>
+<p>For refund-related questions, please include your payment reference.</p>
+</div>
+
+<div class="note">
+Please do not send passwords, OTPs, UPI PINs or other confidential banking information through this form.
+</div>
+</div>
+
+<div class="card">
+<h2>Send Us a Message</h2>
+
+<form id="contactForm">
+<div class="form-group">
+<label for="name">Full Name</label>
+<input id="name" name="name" type="text" placeholder="Enter your full name" required>
+</div>
+
+<div class="form-group">
+<label for="email">Email Address</label>
+<input id="email" name="email" type="email" placeholder="Enter your email address" required>
+</div>
+
+<div class="form-group">
+<label for="subject">Query Type</label>
+<select id="subject" name="subject" required>
+<option value="">Select your query</option>
+<option>General Support</option>
+<option>Account / Login Issue</option>
+<option>Subscription / Plan</option>
+<option>Payment Issue</option>
+<option>Refund Request</option>
+<option>Technical Issue</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="reference">Payment Reference (Optional)</label>
+<input id="reference" name="reference" type="text" placeholder="Enter payment reference if applicable">
+</div>
+
+<div class="form-group">
+<label for="message">Your Message</label>
+<textarea id="message" name="message" placeholder="Describe your question or issue..." required></textarea>
+</div>
+
+<button type="submit">Send Message</button>
+<p id="status" style="margin-top:14px;font-size:14px;color:#b45309"></p>
+</form>
+
+<div class="note">
+This is currently a contact form interface. Messages will not be delivered until an email service or secure backend is connected.
+</div>
+</div>
+
+</div>
+</div>
+
+<footer>
+<p>© 2026 MediGuide Global. All rights reserved.</p>
+<p style="margin-top:10px">
+<a href="index.html">Home</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="terms.html">Terms & Conditions</a> |
+<a href="contact.html">Contact Us</a>
+</p>
+</footer>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit",function(e){
+e.preventDefault();
+document.getElementById("status").textContent =
+"Contact form is not connected yet. Please configure a secure email or backend service before accepting messages.";
+});
+</script>
+
+</body>
+</html>
