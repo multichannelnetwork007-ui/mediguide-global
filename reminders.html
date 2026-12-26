@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medicine Reminders | MediGuide Global</title>
+<style>
+:root {
+  --navy:#10243e;
+  --blue:#1769d2;
+  --cyan:#12b8c8;
+  --bg:#f3f7fc;
+  --muted:#718096;
+  --border:#e2eaf3;
+  --green:#15966b;
+  --red:#d94b58;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#243449}
+header{background:var(--navy);color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:800}
+.logo span{color:#39d2df}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:#dce9f7;text-decoration:none;font-size:13px}
+nav a:hover{color:#42d5df}
+.hero{padding:35px 6%;background:linear-gradient(115deg,#12345c,#1769d2);color:white}
+.hero h1{margin:0 0 10px;font-size:30px}
+.hero p{margin:0;color:#dceaff;line-height:1.6}
+.container{max-width:1150px;margin:25px auto;padding:0 18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:22px}
+.stat,.panel{background:white;border:1px solid var(--border);border-radius:13px;padding:20px}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font-size:27px;margin-top:8px;color:var(--navy)}
+.layout{display:grid;grid-template-columns:350px 1fr;gap:20px;align-items:start}
+.panel h2{margin:0 0 18px;font-size:19px;color:var(--navy)}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:#fff;color:#243449}
+input:focus,select:focus,textarea:focus{outline:2px solid #b9dcff;border-color:var(--blue)}
+textarea{resize:vertical;min-height:70px}
+.days{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.days label{margin:0;font-weight:400}
+.days input{width:auto}
+.day{background:#f1f5fa;padding:8px 10px;border-radius:7px;font-size:12px}
+button{border:0;border-radius:8px;padding:11px 15px;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:white;width:100%;margin-top:18px}
+.primary:hover{background:#1055ad}
+.list-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.list-head h2{margin:0}
+.reminder{border:1px solid var(--border);border-radius:11px;padding:16px;margin-top:13px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.reminder h3{margin:0 0 7px;font-size:16px;color:var(--navy)}
+.meta{font-size:13px;color:var(--muted);line-height:1.7}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700;background:#eaf3ff;color:#1769d2}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.taken{background:#e4f7ef;color:var(--green)}
+.delete{background:#fff0f0;color:var(--red)}
+.edit{background:#edf3fc;color:#285d9e}
+.empty{text-align:center;padding:35px 10px;color:var(--muted);line-height:1.7}
+.notice{background:#fff8e7;border:1px solid #f4dfac;color:#765b19;padding:13px;border-radius:9px;font-size:12px;line-height:1.6;margin-top:18px}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:22px}}
+@media(max-width:480px){header{padding:15px 18px}nav{gap:11px}.hero h1{font-size:25px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MediGuide <span>Global</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="medicine.html">Medicines</a>
+    <a href="scanner.html">Scanner</a>
+    <a href="diseases.html">Diseases</a>
+    <a href="ai-assistant.html">AI Assistant</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Medicine Reminders</h1>
+  <p>Keep track of your medicine schedule and record when you have taken your medicine.</p>
+</section>
+
+<main class="container">
+  <section class="stats">
+    <div class="stat"><small>Total Reminders</small><strong id="totalCount">0</strong></div>
+    <div class="stat"><small>Marked Taken Today</small><strong id="takenCount">0</strong></div>
+    <div class="stat"><small>Pending Today</small><strong id="pendingCount">0</strong></div>
+  </section>
+
+  <section class="layout">
+    <div class="panel">
+      <h2 id="formHeading">＋ Add Medicine Reminder</h2>
+      <form id="reminderForm">
+        <label for="medicine">Medicine Name *</label>
+        <input id="medicine" required maxlength="100" placeholder="e.g. Medicine name">
+
+        <label for="dose">Prescribed Dose / Instructions</label>
+        <input id="dose" maxlength="100" placeholder="e.g. As prescribed by doctor">
+
+        <label for="time">Reminder Time *</label>
+        <input id="time" type="time" required>
+
+        <label for="startDate">Start Date *</label>
+        <input id="startDate" type="date" required>
+
+        <label>Repeat Days</label>
+        <div class="days">
+          <label class="day"><input type="checkbox" name="day" value="0" checked> Sun</label>
+          <label class="day"><input type="checkbox" name="day" value="1" checked> Mon</label>
+          <label class="day"><input type="checkbox" name="day" value="2" checked> Tue</label>
+          <label class="day"><input type="checkbox" name="day" value="3" checked> Wed</label>
+          <label class="day"><input type="checkbox" name="day" value="4" checked> Thu</label>
+          <label class="day"><input type="checkbox" name="day" value="5" checked> Fri</label>
+          <label class="day"><input type="checkbox" name="day" value="6" checked> Sat</label>
+        </div>
+
+        <label for="notes">Notes (optional)</label>
+        <textarea id="notes" maxlength="300" placeholder="Any personal notes..."></textarea>
+
+        <button class="primary" type="submit" id="submitBtn">Save Reminder</button>
+        <button type="button" id="cancelEdit" style="display:none;width:100%;margin-top:8px;background:#edf1f7;color:#344;">Cancel Edit</button>
+      </form>
+
+      <div class="notice">
+        <b>Important:</b> Enter only the medicine instructions prescribed by your doctor or pharmacist. This tool does not recommend doses or provide medical advice.
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="list-head">
+        <h2>Your Reminders</h2>
+        <span class="pill">Local Demo</span>
+      </div>
+      <div id="reminderList"></div>
+    </div>
+  </section>
+</main>
+
+<div class="footer">© 2026 MediGuide Global · Medicine information is for educational purposes only.</div>
+
+<script>
+const STORAGE_KEY = "mediguide_reminders_v1";
+const TAKEN_KEY = "mediguide_taken_v1";
+
+let reminders = load(STORAGE_KEY, []);
+let taken = load(TAKEN_KEY, {});
+let editingId = null;
+
+function load(key, fallback) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return value ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(reminders));
+  localStorage.setItem(TAKEN_KEY, JSON.stringify(taken));
+}
+
+const form = document.getElementById("reminderForm");
+const list = document.getElementById("reminderList");
+const today = () => new Date().toISOString().slice(0,10);
+
+document.getElementById("startDate").value = today();
+
+function escapeText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[char]);
+}
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const days = [...document.querySelectorAll('input[name="day"]:checked')]
+    .map(input => Number(input.value));
+
+  if (!days.length) {
+    alert("Please select at least one repeat day.");
+    return;
+  }
+
+  const item = {
+    id: editingId || (Date.now().toString() + Math.random().toString(16).slice(2)),
+    medicine: document.getElementById("medicine").value.trim(),
+    dose: document.getElementById("dose").value.trim(),
+    time: document.getElementById("time").value,
+    startDate: document.getElementById("startDate").value,
+    days,
+    notes: document.getElementById("notes").value.trim()
+  };
+
+  if (editingId) {
+    reminders = reminders.map(old => old.id === editingId ? item : old);
+  } else {
+    reminders.push(item);
+  }
+
+  saveData();
+  resetForm();
+  render();
+});
+
+function resetForm() {
+  editingId = null;
+  form.reset();
+  document.getElementById("startDate").value = today();
+  document.getElementById("formHeading").textContent = "＋ Add Medicine Reminder";
+  document.getElementById("submitBtn").textContent = "Save Reminder";
+  document.getElementById("cancelEdit").style.display = "none";
+  document.querySelectorAll('input[name="day"]').forEach(input => input.checked = true);
+}
+
+document.getElementById("cancelEdit").addEventListener("click", resetForm);
+
+function editReminder(id) {
+  const item = reminders.find(r => r.id === id);
+  if (!item) return;
+
+  editingId = id;
+  document.getElementById("medicine").value = item.medicine;
+  document.getElementById("dose").value = item.dose;
+  document.getElementById("time").value = item.time;
+  document.getElementById("startDate").value = item.startDate;
+  document.getElementById("notes").value = item.notes;
+
+  document.querySelectorAll('input[name="day"]').forEach(input => {
+    input.checked = item.days.includes(Number(input.value));
+  });
+
+  document.getElementById("formHeading").textContent = "Edit Reminder";
+  document.getElementById("submitBtn").textContent = "Update Reminder";
+  document.getElementById("cancelEdit").style.display = "block";
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function deleteReminder(id) {
+  if (!confirm("Delete this reminder?")) return;
+  reminders = reminders.filter(r => r.id !== id);
+  Object.keys(taken).forEach(key => {
+    if (key.startsWith(id + "_")) delete taken[key];
+  });
+  saveData();
+  render();
+}
+
+function markTaken(id) {
+  const key = id + "_" + today();
+  taken[key] = !taken[key];
+  saveData();
+  render();
+}
+
+function isScheduled(item, date) {
+  const d = new Date(date + "T12:00:00");
+  return date >= item.startDate && item.days.includes(d.getDay());
+}
+
+function render() {
+  const date = today();
+  const todays = reminders.filter(item => isScheduled(item, date));
+  const completed = todays.filter(item => taken[item.id + "_" + date]).length;
+
+  document.getElementById("totalCount").textContent = reminders.length;
+  document.getElementById("takenCount").textContent = completed;
+  document.getElementById("pendingCount").textContent = todays.length - completed;
+
+  list.replaceChildren();
+
+  if (!reminders.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "No reminders added yet. Use the form to create your first medicine reminder.";
+    list.appendChild(empty);
+    return;
+  }
+
+  [...reminders].sort((a,b) => a.time.localeCompare(b.time)).forEach(item => {
+    const done = !!taken[item.id + "_" + date];
+    const scheduled = isScheduled(item, date);
+
+    const card = document.createElement("div");
+    card.className = "reminder";
+
+    const info = document.createElement("div");
+    const heading = document.createElement("h3");
+    heading.textContent = item.medicine;
+    const details = document.createElement("div");
+    details.className = "meta";
+    details.textContent = `${item.time} · ${item.dose || "No dose instructions entered"}`;
+
+    const status = document.createElement("span");
+    status.className = "pill";
+    status.style.marginTop = "8px";
+    status.textContent = !scheduled ? "Not scheduled today" : done ? "Taken today" : "Scheduled today";
+
+    info.append(heading, details, status);
+    if (item.notes) {
+      const note = document.createElement("div");
+      note.className = "meta";
+      note.textContent = "Note: " + item.notes;
+      info.appendChild(note);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    if (scheduled) {
+      const takenBtn = document.createElement("button");
+      takenBtn.className = "taken";
+      takenBtn.textContent = done ? "Undo Taken" : "Mark Taken";
+      takenBtn.addEventListener("click", () => markTaken(item.id));
+      actions.appendChild(takenBtn);
+    }
+
+    const editBtn = document.createElement("button");
+    editBtn.className = "edit";
+    editBtn.textContent = "Edit";
+    editBtn.addEventListener("click", () => editReminder(item.id));
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "delete";
+    deleteBtn.textContent = "Delete";
+    deleteBtn.addEventListener("click", () => deleteReminder(item.id));
+
+    actions.append(editBtn, deleteBtn);
+    card.append(info, actions);
+    list.appendChild(card);
+  });
+}
+
+render();
+</script>
+</body>
+</html>
