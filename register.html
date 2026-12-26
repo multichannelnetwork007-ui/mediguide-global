@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account | MediGuide Global</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#e7f8f6,#edf3ff);
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:25px;
+ color:#17383e;
+}
+.wrapper{
+ width:100%;max-width:1050px;
+ display:grid;grid-template-columns: .9fr 1.1fr;
+ background:#fff;border-radius:22px;overflow:hidden;
+ box-shadow:0 18px 55px #12343b18;
+}
+.left{
+ background:linear-gradient(145deg,#087f8c,#07515e);
+ color:white;padding:55px 40px;
+ display:flex;flex-direction:column;justify-content:center;
+}
+.logo{font-size:25px;font-weight:800;margin-bottom:55px}
+.logo span{color:#a5f2e8}
+.left h1{font-size:36px;line-height:1.2;margin-bottom:18px}
+.left p{font-size:15px;line-height:1.8;color:#d9eeee}
+.benefits{margin-top:30px}
+.benefits div{margin:17px 0;font-size:14px}
+.right{padding:42px 48px}
+.right h2{font-size:28px;margin-bottom:7px}
+.subtitle{font-size:14px;color:#809195;margin-bottom:25px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.field{margin-bottom:17px}
+.input{
+ width:100%;padding:13px;
+ border:1px solid #dce7e8;border-radius:9px;
+ font-size:14px;outline:none;background:#fbfdfd;
+}
+.input:focus{border-color:#087f8c;box-shadow:0 0 0 3px #087f8c15}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.password-box{position:relative}
+.password-box .input{padding-right:60px}
+.show{
+ position:absolute;right:12px;top:50%;
+ transform:translateY(-50%);
+ background:none;border:0;color:#087f8c;
+ font-weight:bold;cursor:pointer;
+}
+.terms{
+ display:flex;align-items:flex-start;gap:9px;
+ font-size:12px;color:#657a7e;line-height:1.5;
+ margin:20px 0;
+}
+.terms input{margin-top:3px}
+.terms a,.login a{color:#087f8c;font-weight:bold}
+.submit{
+ width:100%;padding:15px;border:0;border-radius:9px;
+ background:#087f8c;color:white;font-size:15px;
+ font-weight:bold;cursor:pointer;
+}
+.submit:hover{background:#066570}
+.message{font-size:13px;margin-top:12px;min-height:18px}
+.login{text-align:center;font-size:14px;color:#718589;margin-top:22px}
+.back{text-align:center;margin-top:23px;font-size:13px}
+.back a{color:#087f8c;font-weight:bold;text-decoration:none}
+@media(max-width:750px){
+ .wrapper{grid-template-columns:1fr;max-width:480px}
+ .left{padding:27px}
+ .logo{margin-bottom:20px}
+ .left h1{font-size:25px}
+ .benefits{display:none}
+ .right{padding:30px 24px}
+}
+@media(max-width:400px){.two{grid-template-columns:1fr;gap:0}}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+ <div class="left">
+  <div class="logo">MediGuide <span>Global</span></div>
+  <h1>Create Your Account Today.</h1>
+  <p>Join MediGuide Global and explore a smarter way to access healthcare information and everyday health organisation tools.</p>
+  <div class="benefits">
+   <div>✓ Personal user dashboard</div>
+   <div>✓ Medicine information tools</div>
+   <div>✓ Medicine reminder interface</div>
+   <div>✓ Subscription management</div>
+  </div>
+ </div>
+
+ <div class="right">
+  <h2>Create Account</h2>
+  <p class="subtitle">Enter your details to get started.</p>
+
+  <form id="registerForm">
+   <div class="field">
+    <label for="name">Full Name</label>
+    <input class="input" id="name" type="text" placeholder="Enter your full name" required maxlength="80">
+   </div>
+
+   <div class="field">
+    <label for="email">Email Address</label>
+    <input class="input" id="email" type="email" placeholder="Enter your email address" required>
+   </div>
+
+   <div class="field">
+    <label for="mobile">Mobile Number</label>
+    <input class="input" id="mobile" type="tel" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required>
+   </div>
+
+   <div class="two">
+    <div class="field">
+     <label for="password">Password</label>
+     <div class="password-box">
+      <input class="input" id="password" type="password" placeholder="Create password" minlength="8" required>
+      <button type="button" class="show" data-target="password">Show</button>
+     </div>
+    </div>
+    <div class="field">
+     <label for="confirm">Confirm Password</label>
+     <div class="password-box">
+      <input class="input" id="confirm" type="password" placeholder="Confirm password" minlength="8" required>
+      <button type="button" class="show" data-target="confirm">Show</button>
+     </div>
+    </div>
+   </div>
+
+   <label class="terms">
+    <input type="checkbox" id="agree" required>
+    <span>I agree to the <a href="terms.html">Terms & Conditions</a> and <a href="privacy.html">Privacy Policy</a> of MediGuide Global.</span>
+   </label>
+
+   <button class="submit" type="submit">Create My Account →</button>
+   <p class="message" id="message"></p>
+  </form>
+
+  <div class="login">
+   Already have an account? <a href="login.html">Login here</a>
+  </div>
+
+  <div class="back">
+   <a href="index.html">← Back to Homepage</a>
+  </div>
+ </div>
+
+</div>
+
+<script>
+document.querySelectorAll(".show").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const field=document.getElementById(button.dataset.target);
+  if(field.type==="password"){
+   field.type="text";
+   button.textContent="Hide";
+  }else{
+   field.type="password";
+   button.textContent="Show";
+  }
+ });
+});
+
+document.getElementById("registerForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const password=document.getElementById("password").value;
+ const confirm=document.getElementById("confirm").value;
+ const message=document.getElementById("message");
+
+ if(password!==confirm){
+  message.style.color="#c0392b";
+  message.textContent="Passwords do not match.";
+  return;
+ }
+
+ if(password.length<8){
+  message.style.color="#c0392b";
+  message.textContent="Password must be at least 8 characters.";
+  return;
+ }
+
+ message.style.color="#087f8c";
+ message.textContent="Registration interface is ready. Firebase account creation will be connected in the next development stage.";
+});
+</script>
+
+</body>
+</html>
