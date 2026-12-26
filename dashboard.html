@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dashboard | MediGuide Global</title>
+<style>
+:root{
+  --navy:#10243e;
+  --blue:#1769d2;
+  --cyan:#12b8c8;
+  --bg:#f3f7fc;
+  --muted:#718096;
+  --border:#e3eaf2;
+  --green:#15966b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#26374b}
+button{cursor:pointer;font-family:inherit}
+.sidebar{
+  width:245px;position:fixed;left:0;top:0;bottom:0;
+  background:var(--navy);color:white;padding:25px 17px;
+  display:flex;flex-direction:column;z-index:5;
+}
+.logo{font-size:22px;font-weight:800;padding:0 10px 30px}
+.logo span{color:#35d2df}
+.menu-title{font-size:10px;color:#91a8c2;padding:15px 12px 8px;letter-spacing:1.5px}
+.nav-link{
+  display:block;text-decoration:none;color:#c9d8e9;
+  padding:12px;border-radius:8px;font-size:14px;margin:3px 0;
+}
+.nav-link:hover,.nav-link.active{background:#24496f;color:white}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #38516d;padding-top:15px}
+.main{margin-left:245px;min-height:100vh}
+.topbar{
+  background:white;padding:17px 30px;display:flex;
+  justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--border);gap:15px;
+}
+.topbar h2{font-size:18px;margin:0;color:var(--navy)}
+.user{display:flex;align-items:center;gap:10px;font-size:13px}
+.avatar{width:37px;height:37px;background:#dcecff;color:var(--blue);border-radius:50%;display:grid;place-items:center;font-weight:bold}
+.content{padding:27px;max-width:1300px;margin:auto}
+.welcome{
+  padding:26px;border-radius:14px;color:white;
+  background:linear-gradient(115deg,#12345c,#1769d2);
+  display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;
+}
+.welcome h1{font-size:25px;margin:0 0 8px}
+.welcome p{margin:0;color:#dceaff;font-size:14px}
+.welcome small{color:#c6e7ff}
+.btn-white{background:white;color:var(--blue);border:0;border-radius:8px;padding:12px 17px;font-weight:bold}
+.section-title{font-size:18px;color:var(--navy);margin:27px 0 15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:20px}
+.stat,.panel,.quick-card{
+  background:white;border:1px solid var(--border);border-radius:12px;padding:19px;
+}
+.stat small{color:var(--muted);font-size:12px}
+.stat strong{display:block;color:var(--navy);font-size:27px;margin-top:10px}
+.stat .icon{font-size:22px;margin-bottom:9px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:17px}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.quick-card{text-decoration:none;color:inherit;transition:.2s}
+.quick-card:hover{border-color:#9bc6f5;transform:translateY(-2px)}
+.quick-card .ico{font-size:25px;margin-bottom:12px}
+.quick-card h3{font-size:14px;margin:0 0 7px;color:var(--navy)}
+.quick-card p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}
+.panel h3{font-size:16px;margin:0 0 15px;color:var(--navy)}
+.reminder{
+  padding:13px 0;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;gap:10px;align-items:center;
+}
+.reminder:last-child{border:0}
+.reminder b{font-size:13px}
+.reminder small{display:block;color:var(--muted);margin-top:5px;font-size:12px}
+.status{font-size:11px;padding:6px 9px;border-radius:20px;background:#e8f2ff;color:#1769d2}
+.status.done{background:#e4f7ef;color:var(--green)}
+.action{
+  display:inline-block;background:#edf4fd;color:#1769d2;
+  border-radius:7px;padding:9px 12px;text-decoration:none;font-size:12px;font-weight:bold;
+}
+.empty{font-size:13px;color:var(--muted);line-height:1.7;padding:10px 0}
+.activity{font-size:12px;color:var(--muted);line-height:1.8}
+.activity strong{color:#34495e}
+.profile-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.profile-row:last-child{border:0}
+.profile-row span{color:var(--muted)}
+.notice{font-size:11px;color:var(--muted);margin-top:22px;line-height:1.6}
+.footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+.mobile-menu{display:none;border:0;background:#edf4fd;color:var(--navy);padding:9px 12px;border-radius:7px}
+@media(max-width:1000px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .sidebar{transform:translateX(-100%);transition:.25s}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .mobile-menu{display:block}
+  .topbar{padding:14px 17px}
+  .content{padding:17px}
+  .quick-grid{grid-template-columns:repeat(2,1fr)}
+  .welcome h1{font-size:21px}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo">MediGuide <span>Global</span></div>
+
+  <div class="menu-title">MAIN MENU</div>
+  <a class="nav-link active" href="dashboard.html">▦ &nbsp; Dashboard</a>
+  <a class="nav-link" href="medicine.html">⚕ &nbsp; Medicine Search</a>
+  <a class="nav-link" href="scanner.html">▧ &nbsp; Medicine Scanner</a>
+  <a class="nav-link" href="diseases.html">♡ &nbsp; Disease Library</a>
+  <a class="nav-link" href="ai-assistant.html">✧ &nbsp; AI Assistant</a>
+  <a class="nav-link" href="interactions.html">⇄ &nbsp; Drug Interactions</a>
+  <a class="nav-link" href="reminders.html">◷ &nbsp; Medicine Reminders</a>
+
+  <div class="menu-title">ACCOUNT</div>
+  <a class="nav-link" href="#profile">♙ &nbsp; My Profile</a>
+  <a class="nav-link" href="index.html">⌂ &nbsp; Visit Website</a>
+
+  <div class="sidebar-bottom">
+    <a class="nav-link" href="index.html">↩ &nbsp; Back to Home</a>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="mobile-menu" id="menuBtn">☰</button>
+      <h2>My Dashboard</h2>
+    </div>
+    <div class="user">
+      <div class="avatar" id="avatar">U</div>
+      <span id="topUser">My Account</span>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="welcome">
+      <div>
+        <small>MEDIGUIDE GLOBAL / USER PORTAL</small>
+        <h1>Welcome back, <span id="welcomeName">User</span>!</h1>
+        <p>Manage your medicine reminders and explore your health tools.</p>
+      </div>
+      <a class="btn-white" href="medicine.html" style="text-decoration:none">Search Medicine →</a>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><div class="icon">💊</div><small>Saved Reminders</small><strong id="total">0</strong></div>
+      <div class="stat"><div class="icon">✓</div><small>Taken Today</small><strong id="completed">0</strong></div>
+      <div class="stat"><div class="icon">◷</div><small>Pending Today</small><strong id="pending">0</strong></div>
+      <div class="stat"><div class="icon">📅</div><small>Today's Date</small><strong id="date" style="font-size:17px">--</strong></div>
+    </section>
+
+    <h2 class="section-title">Quick Access</h2>
+    <section class="quick-grid">
+      <a class="quick-card" href="medicine.html">
+        <div class="ico">💊</div><h3>Medicine Search</h3><p>Explore medicine information.</p>
+      </a>
+      <a class="quick-card" href="scanner.html">
+        <div class="ico">📷</div><h3>Medicine Scanner</h3><p>Upload a medicine photo.</p>
+      </a>
+      <a class="quick-card" href="diseases.html">
+        <div class="ico">🩺</div><h3>Disease Library</h3><p>Explore health information.</p>
+      </a>
+      <a class="quick-card" href="ai-assistant.html">
+        <div class="ico">✧</div><h3>AI Assistant</h3><p>Ask general health questions.</p>
+      </a>
+      <a class="quick-card" href="interactions.html">
+        <div class="ico">⇄</div><h3>Drug Interactions</h3><p>Check available interaction information.</p>
+      </a>
+      <a class="quick-card" href="reminders.html">
+        <div class="ico">⏰</div><h3>Reminders</h3><p>Manage your medicine schedule.</p>
+      </a>
+    </section>
+
+    <h2 class="section-title">Your Overview</h2>
+    <section class="grid">
+      <div class="panel">
+        <h3>Today's Medicine Schedule</h3>
+        <div id="schedule">
+          <div class="empty">Loading reminders...</div>
+        </div>
+        <a class="action" href="reminders.html">Manage Reminders →</a>
+      </div>
+
+      <div class="panel" id="profile">
+        <h3>My Profile</h3>
+        <div class="profile-row"><span>Account Name</span><b id="profileName">User</b></div>
+        <div class="profile-row"><span>Email</span><b id="profileEmail">Not connected</b></div>
+        <div class="profile-row"><span>Membership</span><b>Free Demo</b></div>
+        <div class="profile-row"><span>Account Status</span><b style="color:#15966b">Local Demo</b></div>
+        <p class="activity">Profile details and membership will be connected after account registration and backend setup.</p>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:18px">
+      <h3>Recent Activity</h3>
+      <div class="activity" id="activity">Your dashboard activity will appear here when features are connected.</div>
+    </section>
+
+    <div class="notice">
+      <b>Health Notice:</b> MediGuide Global is an informational tool, not a substitute for professional medical advice. Follow your doctor's instructions for medicine and treatment.
+    </div>
+  </main>
+  <footer class="footer">© 2026 MediGuide Global. All rights reserved.</footer>
+</div>
+
+<script>
+const getData = (key, fallback) => {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+  catch { return fallback; }
+};
+
+const reminders = getData("mediguide_reminders_v1", []);
+const taken = getData("mediguide_taken_v1", {});
+const today = new Date().toISOString().slice(0,10);
+
+const name = localStorage.getItem("mediguide_user_name") || "User";
+const email = localStorage.getItem("mediguide_user_email") || "Not connected";
+
+document.getElementById("welcomeName").textContent = name;
+document.getElementById("topUser").textContent = name;
+document.getElementById("profileName").textContent = name;
+document.getElementById("profileEmail").textContent = email;
+document.getElementById("avatar").textContent = name.charAt(0).toUpperCase();
+
+document.getElementById("date").textContent =
+  new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short"});
+
+function scheduled(item) {
+  const date = new Date(today + "T12:00:00");
+  return today >= item.startDate && item.days.includes(date.getDay());
+}
+
+const todays = reminders.filter(scheduled);
+const completed = todays.filter(r => taken[r.id + "_" + today]).length;
+
+document.getElementById("total").textContent = reminders.length;
+document.getElementById("completed").textContent = completed;
+document.getElementById("pending").textContent = todays.length - completed;
+
+const schedule = document.getElementById("schedule");
+
+if (!todays.length) {
+  schedule.innerHTML = '<div class="empty">No medicine reminders scheduled for today.<br>Add your schedule to see it here.</div>';
+} else {
+  schedule.replaceChildren();
+  [...todays].sort((a,b)=>a.time.localeCompare(b.time)).forEach(item => {
+    const done = !!taken[item.id + "_" + today];
+
+    const row = document.createElement("div");
+    row.className = "reminder";
+
+    const info = document.createElement("div");
+    const title = document.createElement("b");
+    title.textContent = item.medicine;
+    const detail = document.createElement("small");
+    detail.textContent = item.time + " · " + (item.dose || "No instructions entered");
+    info.append(title, detail);
+
+    const status = document.createElement("span");
+    status.className = "status" + (done ? " done" : "");
+    status.textContent = done ? "Taken" : "Pending";
+
+    row.append(info, status);
+    schedule.appendChild(row);
+  });
+}
+
+document.getElementById("activity").textContent =
+  reminders.length
+    ? reminders.length + " medicine reminder(s) currently saved in this browser. Your reminder records are stored locally."
+    : "No reminders have been saved yet. Start by adding a reminder.";
+
+document.getElementById("menuBtn").addEventListener("click", () => {
+  document.getElementById("sidebar").classList.toggle("open");
+});
+</script>
+</body>
+</html>
