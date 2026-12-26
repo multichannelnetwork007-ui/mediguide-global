@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing Plans | MediGuide Global</title>
+<meta name="description" content="Explore MediGuide Global subscription plans and pricing.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f6fafa;color:#263e43;line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{background:white;border-bottom:1px solid #e6eeee}
+.nav{max-width:1180px;margin:auto;padding:17px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font-size:23px;font-weight:800;color:#087f8c}
+.logo span{color:#173b40}
+.navlinks{display:flex;gap:22px;align-items:center;font-size:14px;font-weight:600}
+.navlinks a:hover{color:#087f8c}
+.btn{display:inline-block;border:0;border-radius:9px;background:#087f8c;color:white;padding:12px 20px;font-weight:700;font-size:14px;cursor:pointer;text-align:center}
+.btn:hover{background:#066873}
+.hero{text-align:center;padding:65px 20px 35px;background:linear-gradient(130deg,#e5f8f5,#f1f7ff)}
+.tag{display:inline-block;background:#d5f2ed;color:#087f8c;padding:7px 15px;border-radius:30px;font-size:12px;font-weight:bold;margin-bottom:17px}
+.hero h1{font-size:39px;color:#173b40;margin-bottom:12px}
+.hero p{color:#71868a;max-width:620px;margin:auto;font-size:15px}
+.billing{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:25px;font-size:14px;font-weight:bold}
+.billing span{color:#087f8c}
+.container{max-width:1180px;margin:45px auto;padding:0 20px}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;align-items:stretch}
+.plan{background:white;border:1px solid #e5eeee;border-radius:16px;padding:25px 21px;position:relative;display:flex;flex-direction:column}
+.plan.featured{border:2px solid #087f8c;box-shadow:0 12px 35px #087f8c13}
+.popular{position:absolute;top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#087f8c;color:white;padding:5px 15px;border-radius:30px;font-size:11px;font-weight:bold}
+.plan h2{font-size:20px;color:#173b40;margin-bottom:7px}
+.plan-desc{font-size:13px;color:#859599;min-height:42px}
+.price{font-size:36px;color:#087f8c;font-weight:800;margin:18px 0 2px}
+.price small{font-size:13px;color:#829397;font-weight:400}
+.billing-note{font-size:12px;color:#91a0a3;min-height:22px}
+.plan .btn{width:100%;margin-top:20px}
+.outline{background:white;color:#087f8c;border:1px solid #087f8c}
+.outline:hover{background:#eaf8f7}
+.features{list-style:none;margin-top:20px;flex:1}
+.features li{font-size:13px;color:#62787c;padding:9px 0;border-bottom:1px solid #f0f3f3}
+.features li:before{content:"✓";color:#0a9870;font-weight:bold;margin-right:9px}
+.features li.unavailable{color:#aeb9bb}
+.features li.unavailable:before{content:"–";color:#aeb9bb}
+.note{font-size:12px;color:#829397;margin-top:13px;text-align:center}
+.section-title{text-align:center;margin:65px 0 28px}
+.section-title h2{font-size:28px;color:#173b40;margin-bottom:8px}
+.section-title p{font-size:14px;color:#849397}
+.comparison{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden}
+.comparison th,.comparison td{padding:15px;text-align:center;border-bottom:1px solid #eaf0f0;font-size:13px}
+.comparison th{background:#eaf7f6;color:#173b40}
+.comparison td:first-child{text-align:left;font-weight:600;color:#52696d}
+.comparison .yes{color:#07845e;font-weight:bold}
+.comparison .no{color:#b1babc}
+.faq{max-width:850px;margin:0 auto}
+.faq details{background:white;border:1px solid #e5eeee;border-radius:10px;padding:17px 20px;margin-bottom:12px}
+.faq summary{font-size:14px;font-weight:bold;color:#173b40;cursor:pointer}
+.faq p{font-size:13px;color:#77898d;margin-top:12px}
+.help{text-align:center;background:#eaf7f6;padding:38px 20px;border-radius:16px;margin-top:55px}
+.help h2{font-size:25px;color:#173b40;margin-bottom:8px}
+.help p{font-size:14px;color:#71868a;margin-bottom:18px}
+footer{background:#12343b;color:#c5d9db;padding:38px 20px 18px;margin-top:65px}
+.footer{max-width:1180px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h3,footer h4{color:white;margin-bottom:12px}
+footer p,footer a{font-size:13px;color:#c5d9db}
+footer a{display:block;margin:8px 0}
+.copyright{text-align:center;border-top:1px solid #36545a;margin:28px auto 0;padding-top:17px;font-size:12px;max-width:1180px}
+@media(max-width:950px){.plans{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+ .nav{flex-wrap:wrap}
+ .navlinks{gap:12px;flex-wrap:wrap;font-size:12px}
+ .hero h1{font-size:30px}
+ .plans{grid-template-columns:1fr;gap:25px}
+ .plan{padding:26px}
+ .footer{grid-template-columns:1fr}
+ .comparison th,.comparison td{padding:10px 6px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="nav">
+  <a href="index.html" class="logo">MediGuide <span>Global</span></a>
+  <nav class="navlinks">
+   <a href="index.html">Home</a>
+   <a href="dashboard.html">Dashboard</a>
+   <a href="profile.html">My Profile</a>
+   <a href="login.html">Login</a>
+  </nav>
+ </div>
+</header>
+
+<section class="hero">
+ <span class="tag">SIMPLE & TRANSPARENT PRICING</span>
+ <h1>Choose Your Perfect Plan</h1>
+ <p>Start with our free plan or unlock additional platform features with an affordable monthly subscription.</p>
+ <div class="billing">
+  <span>MONTHLY PLANS</span>
+  <span>•</span>
+  <span>Cancel as per subscription terms</span>
+ </div>
+</section>
+
+<main class="container">
+
+ <div class="plans">
+
+  <div class="plan">
+   <h2>Free</h2>
+   <p class="plan-desc">Explore the basic MediGuide experience.</p>
+   <div class="price">₹0 <small>/ month</small></div>
+   <p class="billing-note">No subscription payment</p>
+   <a href="register.html" class="btn outline">Get Started Free</a>
+   <ul class="features">
+    <li>Basic platform access</li>
+    <li>Selected health resources</li>
+    <li>Basic medicine information</li>
+    <li>Basic user interface</li>
+    <li class="unavailable">Premium features</li>
+    <li class="unavailable">Advanced tools</li>
+   </ul>
+  </div>
+
+  <div class="plan featured">
+   <span class="popular">MOST POPULAR</span>
+   <h2>Starter</h2>
+   <p class="plan-desc">For users who want more everyday tools.</p>
+   <div class="price">₹99 <small>/ month</small></div>
+   <p class="billing-note">Billed monthly</p>
+   <a href="register.html?plan=starter" class="btn">Choose Starter</a>
+   <ul class="features">
+    <li>All Free plan features</li>
+    <li>Additional platform tools</li>
+    <li>Enhanced user experience</li>
+    <li>Personal dashboard access</li>
+    <li>Subscription management</li>
+    <li>Standard support access</li>
+   </ul>
+  </div>
+
+  <div class="plan">
+   <h2>Premium</h2>
+   <p class="plan-desc">For users looking for an enhanced experience.</p>
+   <div class="price">₹199 <small>/ month</small></div>
+   <p class="billing-note">Billed monthly</p>
+   <a href="register.html?plan=premium" class="btn outline">Choose Premium</a>
+   <ul class="features">
+    <li>All Starter plan features</li>
+    <li>Additional premium tools</li>
+    <li>Expanded platform access</li>
+    <li>Enhanced account features</li>
+    <li>Priority support access</li>
+    <li>Premium experience</li>
+   </ul>
+  </div>
+
+  <div class="plan">
+   <h2>Professional</h2>
+   <p class="plan-desc">For users who want the highest available plan.</p>
+   <div class="price">₹399 <small>/ month</small></div>
+   <p class="billing-note">Billed monthly</p>
+   <a href="register.html?plan=professional" class="btn outline">Choose Professional</a>
+   <ul class="features">
+    <li>All Premium plan features</li>
+    <li>Professional plan tools</li>
+    <li>Extended platform access</li>
+    <li>Enhanced support access</li>
+    <li>Additional account features</li>
+    <li>Professional experience</li>
+   </ul>
+  </div>
+
+ </div>
+
+ <p class="note">Plan features are proposed offerings. Availability will be confirmed when the subscription system is activated.</p>
+
+ <div class="section-title">
+  <h2>Compare Our Plans</h2>
+  <p>Review the proposed plan structure before choosing.</p>
+ </div>
+
+ <div style="overflow-x:auto">
+  <table class="comparison">
+   <thead>
+    <tr>
+     <th>Features</th>
+     <th>Free</th>
+     <th>Starter</th>
+     <th>Premium</th>
+     <th>Professional</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr><td>Basic Platform Access</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Medicine Information</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Personal Dashboard</td><td class="no">–</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Additional Tools</td><td class="no">–</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Premium Tools</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Professional Features</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="section-title">
+  <h2>Frequently Asked Questions</h2>
+  <p>Some important information about subscriptions.</p>
+ </div>
+
+ <div class="faq">
+  <details>
+   <summary>Can I use MediGuide Global for free?</summary>
+   <p>Yes. The Free plan is designed to provide access to selected basic platform features.</p>
+  </details>
+  <details>
+   <summary>How much does the Starter plan cost?</summary>
+   <p>The proposed Starter plan costs ₹99 per month.</p>
+  </details>
+  <details>
+   <summary>How can I pay for a subscription?</summary>
+   <p>Online payment options will be enabled after the payment gateway integration is completed. Do not make payments through unofficial links.</p>
+  </details>
+  <details>
+   <summary>Can I request a refund?</summary>
+   <p>Refund requests can be submitted through our contact page. Eligibility and processing will be governed by the published refund policy and applicable terms.</p>
+  </details>
+  <details>
+   <summary>Can I change my plan later?</summary>
+   <p>Plan changes will be supported once subscription management is activated.</p>
+  </details>
+ </div>
+
+ <div class="help">
+  <h2>Need Help Choosing a Plan?</h2>
+  <p>Contact our support team for subscription-related questions.</p>
+  <a href="contact.html" class="btn">Contact Support →</a>
+ </div>
+
+</main>
+
+<footer>
+ <div class="footer">
+  <div>
+   <h3>MediGuide Global</h3>
+   <p>Your smart healthcare information companion.</p>
+  </div>
+  <div>
+   <h4>Quick Links</h4>
+   <a href="index.html">Home</a>
+   <a href="medicine.html">Medicine Guide</a>
+   <a href="dashboard.html">Dashboard</a>
+  </div>
+  <div>
+   <h4>Important</h4>
+   <a href="privacy.html">Privacy Policy</a>
+   <a href="terms.html">Terms & Conditions</a>
+   <a href="contact.html">Contact Us</a>
+  </div>
+ </div>
+ <div class="copyright">© 2026 MediGuide Global. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
