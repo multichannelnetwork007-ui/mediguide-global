@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b32">
+<title>MediGuide Global | Your Health Companion</title>
+<meta name="description" content="MediGuide Global - Explore medicine information, health resources and digital health tools.">
+
+<style>
+:root {
+  --navy:#071b32;
+  --blue:#1479ed;
+  --cyan:#24c5c9;
+  --light:#f3f7fc;
+  --text:#172b45;
+  --muted:#718198;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:#fff;
+  line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+header{
+  background:#fff;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 2px 18px #102b4910;
+}
+.logo{font-size:22px;font-weight:800;color:var(--navy)}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:25px;align-items:center}
+nav a{font-size:14px;font-weight:600;color:#53647b}
+nav a:hover{color:var(--blue)}
+.btn{
+  display:inline-block;
+  background:var(--blue);
+  color:white;
+  padding:12px 22px;
+  border-radius:9px;
+  font-weight:700;
+  border:0;
+  cursor:pointer;
+}
+.btn:hover{background:#075fc7}
+.hero{
+  background:linear-gradient(120deg,#071b32,#103e70 65%,#087d9a);
+  color:white;
+  padding:90px 7%;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:45px;
+  align-items:center;
+  min-height:490px;
+}
+.tag{
+  display:inline-block;
+  background:#ffffff18;
+  border:1px solid #ffffff35;
+  padding:7px 14px;
+  border-radius:30px;
+  font-size:13px;
+  margin-bottom:20px;
+}
+.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.13;margin-bottom:20px}
+.hero h1 span{color:#55dce0}
+.hero p{font-size:17px;color:#d6e5f4;max-width:580px;margin-bottom:28px}
+.hero-card{
+  background:#ffffff13;
+  border:1px solid #ffffff35;
+  padding:30px;
+  border-radius:22px;
+  backdrop-filter:blur(10px);
+}
+.hero-card h3{font-size:21px;margin-bottom:16px}
+.searchbox{
+  display:flex;
+  background:white;
+  border-radius:10px;
+  padding:6px;
+  gap:5px;
+}
+.searchbox input{
+  min-width:0;flex:1;border:0;outline:0;
+  padding:12px;font-size:14px;
+}
+.hero-card small{display:block;color:#d4e5f3;margin-top:14px}
+section{padding:75px 7%}
+.section-title{text-align:center;margin-bottom:42px}
+.section-title h2{font-size:34px;color:var(--navy);margin-bottom:9px}
+.section-title p{color:var(--muted)}
+.features{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+.feature{
+  padding:27px;
+  background:#fff;
+  border:1px solid #e7edf5;
+  border-radius:16px;
+  transition:.2s;
+}
+.feature:hover{transform:translateY(-5px);box-shadow:0 12px 30px #17375b12}
+.feature .emoji{font-size:32px;margin-bottom:14px}
+.feature h3{font-size:19px;margin-bottom:9px}
+.feature p{font-size:14px;color:var(--muted)}
+.feature a{display:inline-block;margin-top:17px;color:var(--blue);font-weight:700;font-size:14px}
+.tools{background:var(--light)}
+.tool-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+.tool{
+  background:white;padding:22px;border-radius:13px;
+  border:1px solid #e4ebf4;
+}
+.tool b{display:block;margin:9px 0 4px}
+.tool p{font-size:13px;color:var(--muted)}
+.pricing{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+  max-width:1000px;
+  margin:auto;
+}
+.plan{
+  border:1px solid #e4eaf2;
+  border-radius:18px;
+  padding:28px;
+  background:white;
+}
+.plan.popular{border:2px solid var(--blue);box-shadow:0 12px 35px #1479ed15}
+.plan h3{font-size:21px}
+.price{font-size:35px;font-weight:800;color:var(--navy);margin:15px 0}
+.price small{font-size:14px;color:var(--muted);font-weight:400}
+.plan ul{list-style:none;margin:20px 0}
+.plan li{padding:8px 0;border-bottom:1px solid #edf0f5;font-size:14px}
+.plan li:before{content:"✓ ";color:#0baf82;font-weight:bold}
+.plan .btn{width:100%;text-align:center}
+.notice{
+  background:#fff8e9;border:1px solid #f1dfb8;
+  border-radius:12px;padding:18px;margin-top:30px;
+  color:#765b27;font-size:13px;
+}
+.cta{
+  background:linear-gradient(120deg,#0b2d50,#1269a7);
+  color:white;text-align:center;border-radius:20px;
+  padding:48px 25px;
+}
+.cta h2{font-size:30px;margin-bottom:12px}
+.cta p{color:#d9e8f7;margin-bottom:22px}
+.cta .btn{background:#fff;color:#075fc7}
+footer{
+  background:#06172a;color:#b9c8d9;
+  padding:45px 7% 22px;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px;
+}
+footer h3,footer h4{color:white;margin-bottom:13px}
+footer a{display:block;font-size:14px;margin:8px 0}
+footer p{font-size:14px}
+.copyright{
+  border-top:1px solid #ffffff20;
+  margin-top:30px;padding-top:20px;
+  text-align:center;font-size:13px;
+}
+@media(max-width:800px){
+  header{padding:15px 5%;flex-wrap:wrap}
+  nav{order:3;width:100%;overflow:auto;gap:18px;padding:8px 0}
+  nav a{white-space:nowrap}
+  .hero{grid-template-columns:1fr;padding:65px 6%}
+  .features{grid-template-columns:repeat(2,1fr)}
+  .tool-grid{grid-template-columns:repeat(2,1fr)}
+  .pricing{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .features{grid-template-columns:1fr}
+  .tool-grid{grid-template-columns:1fr 1fr}
+  .section-title h2{font-size:27px}
+  section{padding:55px 5%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="#">MediGuide<span> Global</span></a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#tools">Health Tools</a>
+    <a href="#pricing">Pricing</a>
+  </nav>
+  <a class="btn" href="#account">Login / Register</a>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div>
+    <div class="tag">✦ Your Digital Health Companion</div>
+    <h1>Smarter Health Decisions, <span>Made Simple.</span></h1>
+    <p>
+      Explore medicine information, discover useful health tools
+      and organize your wellness journey with MediGuide Global.
+    </p>
+    <a href="#features" class="btn">Explore Platform →</a>
+  </div>
+
+  <div class="hero-card">
+    <h3>🔎 Search Medicines</h3>
+    <div class="searchbox">
+      <input id="medicineSearch" type="text"
+        placeholder="Enter medicine name...">
+      <button class="btn" onclick="searchMedicine()">Search</button>
+    </div>
+    <small>Explore medicine information and educational resources.</small>
+    <div style="margin-top:25px;font-size:45px">💊 🩺 ❤️</div>
+    <p style="margin:0;font-size:14px">
+      Your health information, organized in one place.
+    </p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="section-title">
+    <h2>Everything You Need</h2>
+    <p>Explore the digital health services available on our platform.</p>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <div class="emoji">💊</div>
+      <h3>Medicine Search</h3>
+      <p>Find medicine information and educational details.</p>
+      <a href="/medicine">Explore Medicines →</a>
+    </div>
+    <div class="feature">
+      <div class="emoji">📷</div>
+      <h3>Medicine Scanner</h3>
+      <p>A planned tool to explore medicine packaging through images.</p>
+      <a href="/scanner">Open Scanner →</a>
+    </div>
+    <div class="feature">
+      <div class="emoji">🤖</div>
+      <h3>AI Health Assistant</h3>
+      <p>Explore an AI-powered health information assistant.</p>
+      <a href="/ai-assistant">Explore Assistant →</a>
+    </div>
+    <div class="feature">
+      <div class="emoji">📚</div>
+      <h3>Disease Library</h3>
+      <p>Learn about health conditions through educational resources.</p>
+      <a href="/diseases">Browse Library →</a>
+    </div>
+    <div class="feature">
+      <div class="emoji">⚕️</div>
+      <h3>Drug Interactions</h3>
+      <p>Explore information about possible medicine interactions.</p>
+      <a href="/interactions">Explore Tool →</a>
+    </div>
+    <div class="feature">
+      <div class="emoji">⏰</div>
+      <h3>Medicine Reminder</h3>
+      <p>Organize your medicine schedules and reminders.</p>
+      <a href="/reminders">Set Reminder →</a>
+    </div>
+  </div>
+</section>
+
+<section class="tools" id="tools">
+  <div class="section-title">
+    <h2>Your Health Toolkit</h2>
+    <p>Useful tools designed for a more organized health journey.</p>
+  </div>
+  <div class="tool-grid">
+    <div class="tool">🔍<b>Medicine Guide</b><p>Medicine information</p></div>
+    <div class="tool">📸<b>Photo Scanner</b><p>Image-based medicine lookup</p></div>
+    <div class="tool">🤖<b>AI Assistant</b><p>Health information support</p></div>
+    <div class="tool">📅<b>Reminders</b><p>Medicine schedule planning</p></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="section-title">
+    <h2>Simple & Transparent Plans</h2>
+    <p>Start free and upgrade when you need more features.</p>
+  </div>
+
+  <div class="pricing">
+    <div class="plan">
+      <h3>Free</h3>
+      <div class="price">₹0 <small>/ forever</small></div>
+      <ul>
+        <li>Basic platform access</li>
+        <li>Selected health resources</li>
+        <li>Basic user account</li>
+      </ul>
+      <a class="btn" href="#account">Get Started</a>
+    </div>
+
+    <div class="plan popular">
+      <h3>Starter</h3>
+      <div class="price">₹99 <small>/ month</small></div>
+      <ul>
+        <li>Starter subscription access</li>
+        <li>Additional platform features</li>
+        <li>Personal dashboard</li>
+      </ul>
+      <a class="btn" href="#account">Choose Starter</a>
+    </div>
+
+    <div class="plan">
+      <h3>Premium</h3>
+      <div class="price">₹199 <small>/ month</small></div>
+      <ul>
+        <li>Premium subscription access</li>
+        <li>More platform features</li>
+        <li>Enhanced dashboard access</li>
+      </ul>
+      <a class="btn" href="#account">Choose Premium</a>
+    </div>
+  </div>
+
+  <div class="notice">
+    <b>Health Disclaimer:</b> MediGuide Global is intended for
+    educational and informational purposes. It does not replace
+    professional medical advice, diagnosis or treatment. Always
+    consult a qualified healthcare professional before making
+    medical decisions.
+  </div>
+</section>
+
+<section id="account">
+  <div class="cta">
+    <h2>Your Health Journey Starts Here</h2>
+    <p>Create your account and explore MediGuide Global.</p>
+    <a class="btn" href="/register">Create Account →</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>MediGuide Global</h3>
+      <p>Your digital health information companion.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <a href="#features">Features</a>
+      <a href="#tools">Health Tools</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <div>
+      <h4>Information</h4>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms & Conditions</a>
+      <a href="/refund">Refund Policy</a>
+    </div>
+  </div>
+  <div class="copyright">
+    © 2026 MediGuide Global. All rights reserved.
+  </div>
+</footer>
+
+<script>
+function searchMedicine(){
+  const value=document.getElementById("medicineSearch").value.trim();
+  if(!value){
+    alert("Please enter a medicine name.");
+    return;
+  }
+  window.location.href="/medicine?search="+encodeURIComponent(value);
+}
+</script>
+
+</body>
+</html>
