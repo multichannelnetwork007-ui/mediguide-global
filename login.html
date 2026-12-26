@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | MediGuide Global</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#e8f8f6,#eef5ff);
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ color:#18383e;
+}
+.wrapper{
+ width:100%;
+ max-width:1000px;
+ min-height:590px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ background:white;
+ border-radius:22px;
+ overflow:hidden;
+ box-shadow:0 18px 60px rgba(20,70,75,.13);
+}
+.left{
+ background:linear-gradient(145deg,#087f8c,#07515e);
+ color:white;
+ padding:55px 42px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+}
+.logo{font-size:25px;font-weight:800;margin-bottom:55px}
+.logo span{color:#a5f2e8}
+.left h1{font-size:37px;line-height:1.2;margin-bottom:18px}
+.left p{color:#d8eeee;font-size:15px;line-height:1.8}
+.benefits{margin-top:35px}
+.benefits div{margin:17px 0;font-size:14px;color:#e7ffff}
+.right{
+ padding:55px 48px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+}
+.right h2{font-size:29px;color:#173b40;margin-bottom:8px}
+.subtitle{color:#829397;font-size:14px;margin-bottom:30px}
+label{display:block;font-size:13px;font-weight:700;margin:17px 0 8px}
+.input{
+ width:100%;padding:14px;
+ border:1px solid #dce7e8;
+ border-radius:9px;
+ outline:none;font-size:14px;
+ background:#fbfdfd;
+}
+.input:focus{border-color:#087f8c;box-shadow:0 0 0 3px #087f8c15}
+.password-box{position:relative}
+.password-box input{padding-right:65px}
+.show{
+ position:absolute;right:12px;top:50%;
+ transform:translateY(-50%);
+ border:0;background:none;color:#087f8c;
+ font-weight:700;cursor:pointer;
+}
+.options{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;
+ margin:17px 0 23px;font-size:13px;
+}
+.remember{display:flex;align-items:center;gap:7px;color:#63787c}
+.options a,.register a{color:#087f8c;font-weight:700}
+.login-btn{
+ width:100%;padding:15px;border:0;
+ border-radius:9px;background:#087f8c;
+ color:white;font-size:15px;font-weight:700;
+ cursor:pointer;
+}
+.login-btn:hover{background:#066570}
+.message{font-size:13px;margin-top:14px;min-height:18px;color:#a34b35}
+.divider{display:flex;align-items:center;gap:12px;margin:25px 0;color:#9aabad;font-size:12px}
+.divider:before,.divider:after{content:"";height:1px;background:#e6eeee;flex:1}
+.register{text-align:center;font-size:14px;color:#718589;margin-top:8px}
+.back{text-align:center;margin-top:28px;font-size:13px}
+.back a{color:#087f8c;font-weight:700}
+.security{text-align:center;font-size:11px;color:#9aabad;margin-top:30px}
+@media(max-width:720px){
+ .wrapper{grid-template-columns:1fr;max-width:450px}
+ .left{padding:28px 25px}
+ .logo{margin-bottom:20px}
+ .left h1{font-size:25px}
+ .left p{font-size:13px}
+ .benefits{display:none}
+ .right{padding:35px 25px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+ <div class="left">
+  <div class="logo">MediGuide <span>Global</span></div>
+  <h1>Your Health Journey Starts Here.</h1>
+  <p>Welcome to MediGuide Global. Access your healthcare information, medicine tools and personalised dashboard in one place.</p>
+
+  <div class="benefits">
+   <div>✓ Easy access to your account</div>
+   <div>✓ Organise medicine reminders</div>
+   <div>✓ Explore healthcare resources</div>
+   <div>✓ Manage your subscription</div>
+  </div>
+ </div>
+
+ <div class="right">
+  <h2>Welcome Back!</h2>
+  <p class="subtitle">Please login to your MediGuide account.</p>
+
+  <form id="loginForm">
+   <label for="email">Email Address</label>
+   <input class="input" type="email" id="email" placeholder="Enter your email address" required>
+
+   <label for="password">Password</label>
+   <div class="password-box">
+    <input class="input" type="password" id="password" placeholder="Enter your password" required>
+    <button class="show" type="button" id="togglePassword">Show</button>
+   </div>
+
+   <div class="options">
+    <label class="remember">
+     <input type="checkbox" id="remember">
+     Remember me
+    </label>
+    <a href="forgot-password.html">Forgot Password?</a>
+   </div>
+
+   <button class="login-btn" type="submit">Login to Account →</button>
+   <p class="message" id="message"></p>
+  </form>
+
+  <div class="divider">NEW TO MEDIGUIDE?</div>
+
+  <div class="register">
+   Don't have an account? <a href="register.html">Create Account</a>
+  </div>
+
+  <div class="back">
+   <a href="index.html">← Back to Homepage</a>
+  </div>
+
+  <div class="security">Your account security matters to us.</div>
+ </div>
+
+</div>
+
+<script>
+const password = document.getElementById("password");
+const toggle = document.getElementById("togglePassword");
+
+toggle.addEventListener("click",function(){
+ if(password.type==="password"){
+  password.type="text";
+  toggle.textContent="Hide";
+ }else{
+  password.type="password";
+  toggle.textContent="Show";
+ }
+});
+
+document.getElementById("loginForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ document.getElementById("message").textContent =
+ "Login system is not connected yet. Authentication will be enabled after Firebase setup.";
+});
+</script>
+
+</body>
+</html>
