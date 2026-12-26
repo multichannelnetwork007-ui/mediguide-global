@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b32">
+<title>Drug Interaction Checker | MediGuide Global</title>
+<style>
+:root{
+ --navy:#071b32;--blue:#1479ed;--cyan:#24c5c9;
+ --bg:#f3f7fc;--text:#192e48;--muted:#718198;
+ --border:#e4ebf3;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{
+ background:white;padding:16px 6%;display:flex;
+ align-items:center;justify-content:space-between;gap:15px;
+ position:sticky;top:0;z-index:10;
+ box-shadow:0 2px 15px #071b3210;
+}
+.logo{font-size:22px;font-weight:800;color:var(--navy)}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:20px}
+nav a{font-size:14px;color:#52647c;font-weight:600}
+nav a:hover{color:var(--blue)}
+.btn{
+ background:var(--blue);color:white;border:0;
+ padding:12px 20px;border-radius:9px;font-weight:700;cursor:pointer;
+}
+.hero{
+ background:linear-gradient(120deg,#071b32,#124c80,#087d91);
+ color:white;text-align:center;padding:60px 20px;
+}
+.hero h1{font-size:clamp(29px,5vw,43px);margin-bottom:10px}
+.hero p{color:#d6e6f5;max-width:650px;margin:auto}
+.container{max-width:1050px;margin:auto;padding:40px 20px}
+.panel{
+ background:white;border:1px solid var(--border);
+ border-radius:17px;padding:28px;
+ box-shadow:0 5px 20px #17375b08;
+}
+.panel h2{font-size:23px;color:var(--navy);margin-bottom:7px}
+.subtitle{font-size:13px;color:var(--muted);margin-bottom:25px}
+.form-grid{
+ display:grid;grid-template-columns:1fr 55px 1fr;
+ gap:15px;align-items:end;
+}
+.field label{display:block;font-weight:700;font-size:13px;margin-bottom:9px}
+.field input{
+ width:100%;padding:14px;border:1px solid #dce5ef;
+ border-radius:9px;outline:none;font-size:15px;
+}
+.field input:focus{border-color:var(--blue)}
+.plus{
+ height:48px;width:48px;border-radius:50%;
+ display:grid;place-items:center;background:#eaf3ff;
+ color:var(--blue);font-size:23px;font-weight:bold;
+ margin-bottom:1px;
+}
+.check-btn{width:100%;margin-top:22px;padding:15px;font-size:15px}
+.examples{margin-top:22px}
+.examples h4{font-size:13px;color:var(--muted);margin-bottom:10px}
+.chip{
+ display:inline-block;background:#eef5ff;color:#176ac3;
+ padding:8px 12px;border-radius:30px;
+ margin:4px;font-size:12px;cursor:pointer;border:0;
+}
+.chip:hover{background:#dceaff}
+.result{
+ display:none;margin-top:25px;
+}
+.result-head{
+ display:flex;align-items:center;gap:12px;
+ padding:17px;background:#f2f7ff;border-radius:12px;
+ margin-bottom:15px;
+}
+.result-head .icon{font-size:29px}
+.result-head h3{font-size:18px;color:var(--navy)}
+.result-head p{font-size:12px;color:var(--muted)}
+.result-card{
+ padding:19px;border:1px solid var(--border);
+ border-radius:12px;margin-bottom:13px;
+}
+.result-card h4{font-size:15px;margin-bottom:8px;color:var(--navy)}
+.result-card p{font-size:13px;color:#64758b}
+.severity{
+ display:inline-block;padding:5px 11px;
+ background:#fff2d8;color:#8a6213;
+ border-radius:20px;font-size:11px;font-weight:800;
+ margin-bottom:12px;
+}
+.notice{
+ background:#fff8e9;border:1px solid #f1dfb8;
+ color:#765b27;padding:18px;border-radius:12px;
+ margin-top:25px;font-size:13px;
+}
+.info-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:15px;margin-top:25px;
+}
+.info-card{
+ background:white;border:1px solid var(--border);
+ border-radius:12px;padding:18px;
+}
+.info-card span{font-size:26px}
+.info-card h3{font-size:15px;margin:8px 0}
+.info-card p{font-size:12px;color:var(--muted)}
+footer{
+ background:#06172a;color:#b9c8d9;
+ padding:35px;text-align:center;margin-top:30px;
+}
+footer h3{color:white}
+footer p{font-size:13px;margin-top:9px}
+@media(max-width:700px){
+ header{flex-wrap:wrap}
+ nav{width:100%;order:3;overflow:auto;gap:15px}
+ nav a{white-space:nowrap}
+ .form-grid{grid-template-columns:1fr}
+ .plus{margin:auto}
+ .info-grid{grid-template-columns:1fr}
+ .panel{padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a href="index.html" class="logo">MediGuide<span> Global</span></a>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="medicine.html">Medicines</a>
+  <a href="scanner.html">Scanner</a>
+  <a href="diseases.html">Diseases</a>
+  <a href="ai-assistant.html">AI Assistant</a>
+ </nav>
+ <a href="index.html#account" class="btn">Login</a>
+</header>
+
+<section class="hero">
+ <h1>⚕️ Drug Interaction Checker</h1>
+ <p>Explore medicine combinations and learn why professional interaction checks are important.</p>
+</section>
+
+<main class="container">
+
+ <section class="panel">
+  <h2>Check Medicine Interaction</h2>
+  <p class="subtitle">Enter two medicine names to begin a demonstration check.</p>
+
+  <div class="form-grid">
+   <div class="field">
+    <label for="medicine1">Medicine 1</label>
+    <input id="medicine1" list="medicineOptions"
+     placeholder="Enter first medicine">
+   </div>
+
+   <div class="plus">+</div>
+
+   <div class="field">
+    <label for="medicine2">Medicine 2</label>
+    <input id="medicine2" list="medicineOptions"
+     placeholder="Enter second medicine">
+   </div>
+  </div>
+
+  <datalist id="medicineOptions">
+   <option value="Paracetamol">
+   <option value="Ibuprofen">
+   <option value="Warfarin">
+   <option value="Aspirin">
+   <option value="Amoxicillin">
+   <option value="Cetirizine">
+   <option value="Omeprazole">
+   <option value="Metformin">
+   <option value="Vitamin D3">
+   <option value="Vitamin B12">
+  </datalist>
+
+  <button class="btn check-btn" onclick="checkInteraction()">
+   Check Interaction →
+  </button>
+
+  <div class="examples">
+   <h4>Example combinations (for interface demonstration)</h4>
+   <button class="chip" onclick="setExample('Warfarin','Ibuprofen')">Warfarin + Ibuprofen</button>
+   <button class="chip" onclick="setExample('Aspirin','Ibuprofen')">Aspirin + Ibuprofen</button>
+   <button class="chip" onclick="setExample('Paracetamol','Cetirizine')">Paracetamol + Cetirizine</button>
+  </div>
+ </section>
+
+ <section class="result panel" id="result">
+  <div class="result-head">
+   <div class="icon">📋</div>
+   <div>
+    <h3>Demonstration Result</h3>
+    <p id="pairName"></p>
+   </div>
+  </div>
+
+  <div id="resultContent"></div>
+ </section>
+
+ <section class="info-grid">
+  <div class="info-card">
+   <span>💊</span>
+   <h3>Drug Interactions</h3>
+   <p>Some medicines may affect how other medicines work.</p>
+  </div>
+  <div class="info-card">
+   <span>🩺</span>
+   <h3>Professional Review</h3>
+   <p>A pharmacist or doctor can review your complete medication list.</p>
+  </div>
+  <div class="info-card">
+   <span>⚠️</span>
+   <h3>Safety First</h3>
+   <p>Never stop or change prescribed medicines without professional guidance.</p>
+  </div>
+ </section>
+
+ <div class="notice">
+  <b>Important Medical Disclaimer:</b>
+  This is a demonstration interface, not a validated drug interaction database.
+  It cannot determine whether a medicine combination is safe or unsafe.
+  A result marked as having no demonstration match does not mean that
+  the combination is safe. Consult a qualified doctor or pharmacist
+  before combining medicines.
+ </div>
+
+</main>
+
+<footer>
+ <h3>MediGuide Global</h3>
+ <p>Your Digital Health Information Companion</p>
+ <p>© 2026 MediGuide Global. All rights reserved.</p>
+</footer>
+
+<script>
+const demoInteractions = [
+ {
+  a:"warfarin",
+  b:"ibuprofen",
+  title:"Potential Interaction",
+  level:"CAUTION — DEMONSTRATION",
+  explanation:"Using warfarin with ibuprofen may increase bleeding risk. This combination requires professional review.",
+  advice:"Contact your prescriber or pharmacist for an individualized assessment. Do not stop warfarin yourself."
+ },
+ {
+  a:"aspirin",
+  b:"ibuprofen",
+  title:"Potential Interaction",
+  level:"CAUTION — DEMONSTRATION",
+  explanation:"Ibuprofen may interfere with aspirin's antiplatelet effect in some circumstances and may increase gastrointestinal bleeding risk.",
+  advice:"Ask a pharmacist or doctor about timing and alternatives before combining these medicines."
+ }
+];
+
+function setExample(a,b){
+ document.getElementById("medicine1").value=a;
+ document.getElementById("medicine2").value=b;
+ checkInteraction();
+}
+
+function checkInteraction(){
+ const a=document.getElementById("medicine1").value.trim();
+ const b=document.getElementById("medicine2").value.trim();
+
+ if(!a||!b){
+  alert("Please enter both medicine names.");
+  return;
+ }
+
+ if(a.toLowerCase()===b.toLowerCase()){
+  alert("Please enter two different medicine names.");
+  return;
+ }
+
+ const match=demoInteractions.find(item=>
+  (item.a===a.toLowerCase()&&item.b===b.toLowerCase())||
+  (item.a===b.toLowerCase()&&item.b===a.toLowerCase())
+ );
+
+ document.getElementById("pairName").textContent=a+" + "+b;
+
+ const content=document.getElementById("resultContent");
+
+ if(match){
+  content.innerHTML=`
+   <div class="result-card">
+    <span class="severity">${match.level}</span>
+    <h4>${match.title}</h4>
+    <p>${match.explanation}</p>
+   </div>
+   <div class="result-card">
+    <h4>Professional Guidance</h4>
+    <p>${match.advice}</p>
+   </div>
+  `;
+ }else{
+  content.innerHTML=`
+   <div class="result-card">
+    <span class="severity">NOT CHECKED</span>
+    <h4>No verified interaction data available</h4>
+    <p>This demonstration does not contain a validated interaction record for this combination.</p>
+   </div>
+   <div class="result-card">
+    <h4>What should you do?</h4>
+    <p>Do not interpret this result as evidence that the medicines are safe to combine. Ask a pharmacist or doctor to check the complete medication list.</p>
+   </div>
+  `;
+ }
+
+ const result=document.getElementById("result");
+ result.style.display="block";
+ result.scrollIntoView({behavior:"smooth",block:"start"});
+}
+</script>
+
+</body>
+</html>
