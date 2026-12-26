@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Control Panel | MediGuide Global</title>
+<style>
+:root{
+  --navy:#101e33;--side:#142943;--blue:#2474df;
+  --cyan:#15bfca;--bg:#f3f6fb;--white:#fff;
+  --muted:#78879a;--border:#e5eaf1;
+  --green:#14966b;--red:#dc4e5d;--orange:#d88b24;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#26364a}
+button,input,select{font-family:inherit}
+.sidebar{
+  width:250px;position:fixed;inset:0 auto 0 0;
+  background:var(--side);color:white;padding:23px 16px;
+  display:flex;flex-direction:column;z-index:10;
+  transition:.25s;
+}
+.logo{font-size:21px;font-weight:800;padding:5px 9px 27px}
+.logo span{color:#36d2dc}
+.admin-tag{font-size:10px;color:#8ca9c7;letter-spacing:1.5px;padding:0 10px 14px}
+.menu-title{font-size:10px;color:#809ab5;padding:17px 11px 8px;letter-spacing:1.4px}
+.nav{
+  display:flex;align-items:center;gap:12px;padding:12px;
+  margin:2px 0;border-radius:8px;color:#c9d8e9;
+  text-decoration:none;font-size:13px;cursor:pointer;
+  border:0;background:none;width:100%;text-align:left;
+}
+.nav:hover,.nav.active{background:#29496b;color:white}
+.nav .ico{width:19px;text-align:center;font-size:16px}
+.side-bottom{margin-top:auto;border-top:1px solid #344b64;padding-top:12px}
+.main{margin-left:250px;min-height:100vh}
+.topbar{
+  height:67px;background:white;border-bottom:1px solid var(--border);
+  padding:0 27px;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;
+  position:sticky;top:0;z-index:4;
+}
+.top-left{display:flex;align-items:center;gap:13px}
+.topbar h2{font-size:17px;margin:0;color:var(--navy)}
+.top-right{display:flex;align-items:center;gap:12px;font-size:12px}
+.admin-avatar{height:36px;width:36px;border-radius:50%;background:#e3efff;color:var(--blue);display:grid;place-items:center;font-weight:bold}
+.menu-btn{display:none;border:0;background:#eaf1fb;padding:9px 12px;border-radius:7px}
+.content{padding:26px;max-width:1400px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.heading h1{font-size:24px;color:var(--navy);margin:0 0 7px}
+.heading p{font-size:13px;color:var(--muted);margin:0}
+.primary,.secondary,.danger,.success{
+  padding:10px 14px;border:0;border-radius:7px;font-size:12px;
+  font-weight:bold;cursor:pointer;
+}
+.primary{background:var(--blue);color:white}
+.secondary{background:#edf3fc;color:#245d9f}
+.danger{background:#fff0f0;color:var(--red)}
+.success{background:#e5f7ef;color:var(--green)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:21px}
+.stat{background:white;border:1px solid var(--border);border-radius:11px;padding:18px}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
+.stat-icon{font-size:22px}
+.stat strong{display:block;font-size:27px;color:var(--navy);margin-top:12px}
+.stat small{color:var(--muted);font-size:11px}
+.two-col{display:grid;grid-template-columns:1.4fr 1fr;gap:17px}
+.panel{background:white;border:1px solid var(--border);border-radius:11px;padding:19px;margin-bottom:17px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
+.panel h3{font-size:15px;color:var(--navy);margin:0}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:600px}
+th,td{padding:13px 11px;text-align:left;border-bottom:1px solid var(--border);font-size:12px;white-space:nowrap}
+th{color:var(--muted);background:#f8fafd;font-weight:700}
+td{color:#36485d}
+.pill{padding:5px 9px;border-radius:20px;font-size:10px;font-weight:bold;display:inline-block}
+.active-pill{background:#e2f7ed;color:var(--green)}
+.pending-pill{background:#fff3dd;color:#a96b0e}
+.cancel-pill{background:#ffeded;color:var(--red)}
+.free-pill{background:#eaf2ff;color:#2867ba}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}
+.toolbar input,.toolbar select,.field input,.field select{
+  padding:11px;border:1px solid var(--border);border-radius:7px;
+  background:white;font-size:12px;min-width:150px;
+}
+.toolbar input{flex:1}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:7px}
+.field input,.field select{width:100%}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.plan{border:1px solid var(--border);padding:19px;border-radius:11px;background:white}
+.plan h3{margin:0 0 10px;color:var(--navy)}
+.price{font-size:27px;font-weight:bold;color:var(--blue);margin:12px 0}
+.plan p{font-size:12px;color:var(--muted);line-height:1.7}
+.activity{padding:12px 0;border-bottom:1px solid var(--border);font-size:12px;color:#526276;line-height:1.6}
+.activity:last-child{border:0}
+.notice{background:#fff7e8;border:1px solid #f1dfb8;border-radius:9px;padding:13px;font-size:12px;color:#7c5c1d;line-height:1.6;margin-bottom:18px}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:25px}
+.footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+.modal-bg{display:none;position:fixed;inset:0;background:#101e3380;z-index:20;align-items:center;justify-content:center;padding:15px}
+.modal-bg.open{display:flex}
+.modal{background:white;width:100%;max-width:430px;padding:23px;border-radius:13px}
+.modal h3{margin:0 0 17px;color:var(--navy)}
+.modal-close{float:right;background:#edf2f8;border:0;border-radius:6px;padding:6px 10px;cursor:pointer}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}}
+@media(max-width:750px){
+ .sidebar{transform:translateX(-100%)}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0}
+ .menu-btn{display:block}
+ .content{padding:17px}
+ .topbar{padding:0 15px}
+ .plan-grid{grid-template-columns:1fr}
+}
+@media(max-width:420px){.cards{grid-template-columns:1fr 1fr}.stat{padding:13px}.stat strong{font-size:23px}}
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo">MediGuide <span>Global</span></div>
+  <div class="admin-tag">ADMIN CONTROL CENTER</div>
+
+  <div class="menu-title">OVERVIEW</div>
+  <button class="nav active" data-page="overview"><span class="ico">▦</span>Dashboard</button>
+
+  <div class="menu-title">MANAGEMENT</div>
+  <button class="nav" data-page="users"><span class="ico">♙</span>Users Management</button>
+  <button class="nav" data-page="subscriptions"><span class="ico">◇</span>Subscriptions</button>
+  <button class="nav" data-page="payments"><span class="ico">₹</span>Payments</button>
+  <button class="nav" data-page="refunds"><span class="ico">↩</span>Refund Requests</button>
+  <button class="nav" data-page="support"><span class="ico">✉</span>Support Messages</button>
+
+  <div class="menu-title">SYSTEM</div>
+  <button class="nav" data-page="activity"><span class="ico">◷</span>Activity Logs</button>
+  <button class="nav" data-page="settings"><span class="ico">⚙</span>Settings</button>
+
+  <div class="side-bottom">
+    <a class="nav" href="index.html"><span class="ico">⌂</span>Visit Website</a>
+    <a class="nav" href="dashboard.html"><span class="ico">↗</span>User Dashboard</a>
+  </div>
+</aside>
+
+<div class="main">
+<header class="topbar">
+  <div class="top-left">
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <h2 id="pageTitle">Admin Dashboard</h2>
+  </div>
+  <div class="top-right">
+    <span id="adminName">Administrator</span>
+    <div class="admin-avatar">A</div>
+  </div>
+</header>
+
+<main class="content">
+
+<!-- OVERVIEW -->
+<section class="page active" id="overview">
+  <div class="heading">
+    <div><h1>Dashboard Overview</h1><p>Welcome to MediGuide Global administration.</p></div>
+    <span class="pill active-pill">DEMO MODE</span>
+  </div>
+
+  <div class="notice">
+    This is a front-end demonstration panel. Figures and records are local demo data, not live customer or payment records.
+  </div>
+
+  <div class="cards">
+    <div class="stat"><div class="stat-top">Total Users <span class="stat-icon">♙</span></div><strong id="userCount">0</strong><small>Demo records</small></div>
+    <div class="stat"><div class="stat-top">Active Subscriptions <span class="stat-icon">◇</span></div><strong id="subCount">0</strong><small>Demo records</small></div>
+    <div class="stat"><div class="stat-top">Payments <span class="stat-icon">₹</span></div><strong id="paymentCount">0</strong><small>Demo records</small></div>
+    <div class="stat"><div class="stat-top">Refund Requests <span class="stat-icon">↩</span></div><strong id="refundCount">0</strong><small>Demo records</small></div>
+  </div>
+
+  <div class="two-col">
+    <div class="panel">
+      <div class="panel-head"><h3>Recent Users</h3><button class="secondary" data-go="users">View All</button></div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Name</th><th>Email</th><th>Plan</th><th>Status</th></tr></thead>
+        <tbody id="recentUsers"></tbody></table>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>System Activity</h3><button class="secondary" data-go="activity">View All</button></div>
+      <div id="recentActivity"></div>
+    </div>
+  </div>
+</section>
+
+<!-- USERS -->
+<section class="page" id="users">
+  <div class="heading">
+    <div><h1>Users Management</h1><p>View and manage demo user records.</p></div>
+    <button class="primary" id="addUserBtn">＋ Add User</button>
+  </div>
+  <div class="panel">
+    <div class="toolbar">
+      <input id="userSearch" placeholder="Search name or email...">
+      <select id="userFilter"><option value="">All Status</option><option>Active</option><option>Blocked</option></select>
+    </div>
+    <div class="table-wrap">
+      <table><thead><tr><th>Name</th><th>Email</th><th>Plan</th><th>Joined</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="usersTable"></tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIPTIONS -->
+<section class="page" id="subscriptions">
+  <div class="heading"><div><h1>Subscriptions & Plans</h1><p>Manage the planned membership tiers.</p></div></div>
+  <div class="plan-grid">
+    <div class="plan"><span class="pill free-pill">FREE</span><h3>Free Plan</h3><div class="price">₹0 <small>/ month</small></div><p>Basic access to selected website features.</p><button class="secondary" disabled>Default Plan</button></div>
+    <div class="plan"><span class="pill active-pill">POPULAR</span><h3>Starter Plan</h3><div class="price">₹99 <small>/ month</small></div><p>Planned entry-level paid membership.</p><button class="secondary" disabled>Planned</button></div>
+    <div class="plan"><span class="pill free-pill">PREMIUM</span><h3>Premium Plan</h3><div class="price">₹199 <small>/ month</small></div><p>Planned premium membership features.</p><button class="secondary" disabled>Planned</button></div>
+  </div>
+  <div class="panel" style="margin-top:18px">
+    <h3>Subscription Records</h3>
+    <div class="table-wrap"><table><thead><tr><th>User</th><th>Plan</th><th>Start Date</th><th>Expiry</th><th>Status</th></tr></thead><tbody id="subscriptionTable"></tbody></table></div>
+  </div>
+</section>
+
+<!-- PAYMENTS -->
+<section class="page" id="payments">
+  <div class="heading"><div><h1>Payment Management</h1><p>Demo payment transaction records.</p></div><button class="secondary" id="exportPayments">Export CSV</button></div>
+  <div class="panel">
+    <div class="toolbar"><input id="paymentSearch" placeholder="Search transaction or user..."></div>
+    <div class="table-wrap"><table><thead><tr><th>Transaction ID</th><th>User</th><th>Amount</th><th>Method</th><th>Date</th><th>Status</th></tr></thead><tbody id="paymentsTable"></tbody></table></div>
+  </div>
+</section>
+
+<!-- REFUNDS -->
+<section class="page" id="refunds">
+  <div class="heading"><div><h1>Refund Requests</h1><p>Review and update sample refund requests.</p></div></div>
+  <div class="notice">Changing a status here only updates local demo data. It does not send money or issue a real refund.</div>
+  <div class="panel"><div class="table-wrap"><table><thead><tr><th>Request ID</th><th>User</th><th>Amount</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead><tbody id="refundTable"></tbody></table></div></div>
+</section>
+
+<!-- SUPPORT -->
+<section class="page" id="support">
+  <div class="heading"><div><h1>Support Messages</h1><p>Customer support inbox demonstration.</p></div></div>
+  <div class="panel" id="supportList"></div>
+</section>
+
+<!-- ACTIVITY -->
+<section class="page" id="activity">
+  <div class="heading"><div><h1>Activity Logs</h1><p>Local demonstration activity history.</p></div></div>
+  <div class="panel" id="activityList"></div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+  <div class="heading"><div><h1>Admin Settings</h1><p>Basic local display settings.</p></div></div>
+  <div class="panel" style="max-width:600px">
+    <h3>Administrator Profile</h3>
+    <div class="field"><label>Admin Display Name</label><input id="settingName" placeholder="Administrator"></div>
+    <div class="field"><label>Admin Email</label><input id="settingEmail" type="email" placeholder="admin@example.com"></div>
+    <button class="primary" id="saveSettings">Save Display Settings</button>
+    <p style="font-size:12px;color:#78879a;line-height:1.7">These settings are saved only in this browser. They do not create a secure admin account.</p>
+  </div>
+  <div class="panel" style="max-width:600px">
+    <h3>Website Information</h3>
+    <div class="activity">Project: MediGuide Global</div>
+    <div class="activity">Panel: Admin Control Center</div>
+    <div class="activity">Current mode: Front-end demonstration</div>
+  </div>
+</section>
+
+</main>
+<footer class="footer">© 2026 MediGuide Global · Admin Control Center</footer>
+</div>
+
+<!-- ADD USER MODAL -->
+<div class="modal-bg" id="userModal">
+  <div class="modal">
+    <button class="modal-close" id="closeModal">✕</button>
+    <h3>Add Demo User</h3>
+    <form id="userForm">
+      <div class="field"><label>Full Name</label><input id="newName" required maxlength="80"></div>
+      <div class="field"><label>Email</label><input id="newEmail" type="email" required maxlength="120"></div>
+      <div class="field"><label>Membership Plan</label><select id="newPlan"><option>Free</option><option>Starter</option><option>Premium</option></select></div>
+      <button class="primary" type="submit">Save Demo User</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const KEY = "mediguide_admin_demo_v1";
+const ACTIVITY_KEY = "mediguide_admin_activity_v1";
+
+const defaultData = {
+ users:[
+  {id:1,name:"Demo User",email:"user@example.com",plan:"Free",joined:"2026-12-01",status:"Active"},
+  {id:2,name:"Sample Member",email:"member@example.com",plan:"Starter",joined:"2026-12-10",status:"Active"},
+  {id:3,name:"Example Account",email:"example@example.com",plan:"Premium",joined:"2026-12-15",status:"Active"}
+ ],
+ payments:[
+  {id:"DEMO-1001",user:"Sample Member",amount:99,method:"Demo",date:"2026-12-10",status:"Demo"},
+  {id:"DEMO-1002",user:"Example Account",amount:199,method:"Demo",date:"2026-12-15",status:"Demo"}
+ ],
+ refunds:[
+  {id:"REF-DEMO-01",user:"Sample Member",amount:99,reason:"Sample refund request",status:"Pending"}
+ ],
+ subscriptions:[
+  {user:"Sample Member",plan:"Starter",start:"2026-12-10",expiry:"2027-01-10",status:"Demo"},
+  {user:"Example Account",plan:"Premium",start:"2026-12-15",expiry:"2027-01-15",status:"Demo"}
+ ],
+ support:[
+  {name:"Demo Customer",email:"customer@example.com",message:"This is a sample support message.",status:"Open"}
+ ]
+};
+
+function read(key,fallback){
+ try {return JSON.parse(localStorage.getItem(key)) ?? fallback}
+ catch{return fallback}
+}
+let data = read(KEY,defaultData);
+let logs = read(ACTIVITY_KEY,["Admin panel opened in local demo mode."]);
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(data));
+ localStorage.setItem(ACTIVITY_KEY,JSON.stringify(logs));
+}
+function log(message){
+ logs.unshift(new Date().toLocaleString("en-IN")+" — "+message);
+ logs=logs.slice(0,50);
+ save();
+ render();
+}
+function cell(text){
+ const td=document.createElement("td");
+ td.textContent=String(text ?? "");
+ return td;
+}
+function pill(status){
+ const span=document.createElement("span");
+ span.className="pill "+(status==="Active"||status==="Resolved"?"active-pill":status==="Pending"||status==="Open"?"pending-pill":status==="Blocked"||status==="Rejected"?"cancel-pill":"free-pill");
+ span.textContent=status;
+ return span;
+}
+function actionButton(label,className,handler){
+ const b=document.createElement("button");
+ b.textContent=label;b.className=className;b.addEventListener("click",handler);
+ return b;
+}
+function row(table,values){
+ const tr=document.createElement("tr");
+ values.forEach(v=>tr.appendChild(v instanceof Node?v:cell(v)));
+ table.appendChild(tr);
+ return tr;
+}
+function showTableEmpty(table,message,cols){
+ const tr=document.createElement("tr"),td=document.createElement("td");
+ td.colSpan=cols;td.className="empty";td.textContent=message;tr.appendChild(td);table.appendChild(tr);
+}
+
+function renderUsers(){
+ const tbody=document.getElementById("usersTable");
+ tbody.replaceChildren();
+ const q=document.getElementById("userSearch").value.toLowerCase();
+ const f=document.getElementById("userFilter").value;
+ const filtered=data.users.filter(u=>(u.name+" "+u.email).toLowerCase().includes(q)&&(!f||u.status===f));
+ if(!filtered.length){showTableEmpty(tbody,"No matching demo users.",6);return}
+ filtered.forEach(u=>{
+  const status=pill(u.status);
+  const action=document.createElement("td");
+  const btn=actionButton(u.status==="Active"?"Block":"Unblock","secondary",()=>{
+   u.status=u.status==="Active"?"Blocked":"Active";
+   log(u.status+" status set for "+u.name);
+  });
+  action.appendChild(btn);
+  row(tbody,[u.name,u.email,u.plan,u.joined,status,action]);
+ });
+}
+function renderPayments(){
+ const tbody=document.getElementById("paymentsTable");
+ tbody.replaceChildren();
+ const q=document.getElementById("paymentSearch").value.toLowerCase();
+ const items=data.payments.filter(p=>(p.id+" "+p.user).toLowerCase().includes(q));
+ if(!items.length){showTableEmpty(tbody,"No matching demo payments.",6);return}
+ items.forEach(p=>row(tbody,[p.id,p.user,"₹"+p.amount,p.method,p.date,pill(p.status)]));
+}
+function render(){
+ document.getElementById("userCount").textContent=data.users.length;
+ document.getElementById("subCount").textContent=data.subscriptions.length;
+ document.getElementById("paymentCount").textContent=data.payments.length;
+ document.getElementById("refundCount").textContent=data.refunds.length;
+
+ const recent=document.getElementById("recentUsers");recent.replaceChildren();
+ data.users.slice(-5).reverse().forEach(u=>row(recent,[u.name,u.email,u.plan,pill(u.status)]));
+ if(!data.users.length)showTableEmpty(recent,"No users.",4);
+
+ const subs=document.getElementById("subscriptionTable");subs.replaceChildren();
+ data.subscriptions.forEach(s=>row(subs,[s.user,s.plan,s.start,s.expiry,pill(s.status)]));
+ if(!data.subscriptions.length)showTableEmpty(subs,"No demo subscriptions.",5);
+
+ renderUsers();renderPayments();
+
+ const refunds=document.getElementById("refundTable");refunds.replaceChildren();
+ data.refunds.forEach(r=>{
+  const action=document.createElement("td");
+  if(r.status==="Pending"){
+   const approve=actionButton("Approve","success",()=>updateRefund(r.id,"Approved"));
+   const reject=actionButton("Reject","danger",()=>updateRefund(r.id,"Rejected"));
+   action.append(approve,document.createTextNode(" "),reject);
+  }else action.textContent="No action";
+  row(refunds,[r.id,r.user,"₹"+r.amount,r.reason,pill(r.status),action]);
+ });
+ if(!data.refunds.length)showTableEmpty(refunds,"No refund requests.",6);
+
+ const support=document.getElementById("supportList");support.replaceChildren();
+ data.support.forEach((s,i)=>{
+  const box=document.createElement("div");box.className="activity";
+  const title=document.createElement("b");title.textContent=s.name+" · "+s.email;
+  const msg=document.createElement("p");msg.textContent=s.message;
+  const status=pill(s.status);
+  box.append(title,msg,status);
+  if(s.status==="Open"){
+   const btn=actionButton("Mark Resolved","success",()=>{s.status="Resolved";log("Support message resolved");});
+   btn.style.marginLeft="10px";box.appendChild(btn);
+  }
+  support.appendChild(box);
+ });
+ if(!data.support.length)support.textContent="No demo support messages.";
+
+ const activity=document.getElementById("recentActivity");
+ activity.replaceChildren();
+ logs.slice(0,5).forEach(item=>{
+  const div=document.createElement("div");div.className="activity";div.textContent=item;activity.appendChild(div);
+ });
+ const all=document.getElementById("activityList");all.replaceChildren();
+ logs.forEach(item=>{
+  const div=document.createElement("div");div.className="activity";div.textContent=item;all.appendChild(div);
+ });
+}
+function updateRefund(id,status){
+ const item=data.refunds.find(r=>r.id===id);
+ if(!item)return;
+ item.status=status;log("Refund "+id+" marked "+status);
+}
+function openPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+ document.querySelectorAll(".nav[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ const titles={overview:"Admin Dashboard",users:"Users Management",subscriptions:"Subscriptions",payments:"Payments",refunds:"Refund Requests",support:"Support Messages",activity:"Activity Logs",settings:"Admin Settings"};
+ document.getElementById("pageTitle").textContent=titles[id]||"Admin";
+ document.getElementById("sidebar").classList.remove("open");
+}
+document.querySelectorAll(".nav[data-page]").forEach(btn=>btn.addEventListener("click",()=>openPage(btn.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(btn=>btn.addEventListener("click",()=>openPage(btn.dataset.go)));
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
+
+document.getElementById("userSearch").addEventListener("input",renderUsers);
+document.getElementById("userFilter").addEventListener("change",renderUsers);
+document.getElementById("paymentSearch").addEventListener("input",renderPayments);
+
+const modal=document.getElementById("userModal");
+document.getElementById("addUserBtn").addEventListener("click",()=>modal.classList.add("open"));
+document.getElementById("closeModal").addEventListener("click",()=>modal.classList.remove("open"));
+modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
+
+document.getElementById("userForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=document.getElementById("newName").value.trim();
+ const email=document.getElementById("newEmail").value.trim();
+ const plan=document.getElementById("newPlan").value;
+ if(data.users.some(u=>u.email.toLowerCase()===email.toLowerCase())){
+  alert("This email already exists in the demo records.");return;
+ }
+ data.users.push({
+  id:Date.now(),name,email,plan,
+  joined:new Date().toISOString().slice(0,10),status:"Active"
+ });
+ if(plan!=="Free"){
+  data.subscriptions.push({
+   user:name,plan,start:new Date().toISOString().slice(0,10),
+   expiry:"Not set",status:"Demo"
+  });
+ }
+ e.target.reset();modal.classList.remove("open");
+ log("Demo user added: "+name);
+});
+
+document.getElementById("saveSettings").addEventListener("click",()=>{
+ const name=document.getElementById("settingName").value.trim();
+ const email=document.getElementById("settingEmail").value.trim();
+ if(name)localStorage.setItem("mediguide_admin_display_name",name);
+ if(email)localStorage.setItem("mediguide_admin_display_email",email);
+ document.getElementById("adminName").textContent=name||"Administrator";
+ alert("Local display settings saved.");
+ log("Admin display settings updated");
+});
+
+const savedName=localStorage.getItem("mediguide_admin_display_name")||"Administrator";
+const savedEmail=localStorage.getItem("mediguide_admin_display_email")||"";
+document.getElementById("adminName").textContent=savedName;
+document.getElementById("settingName").value=savedName;
+document.getElementById("settingEmail").value=savedEmail;
+
+document.getElementById("exportPayments").addEventListener("click",()=>{
+ const rows=[["Transaction ID","User","Amount","Method","Date","Status"],
+ ...data.payments.map(p=>[p.id,p.user,p.amount,p.method,p.date,p.status])];
+ const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download="mediguide-demo-payments.csv";a.click();
+ URL.revokeObjectURL(url);
+ log("Demo payment CSV exported");
+});
+
+render();
+</script>
+</body>
+</html>
