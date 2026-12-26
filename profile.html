@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile | MediGuide Global</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f4f8f9;color:#243b43}
+a{text-decoration:none;color:inherit}
+header{background:#fff;border-bottom:1px solid #e7eeee;padding:16px 5%}
+.nav{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-size:23px;font-weight:800;color:#087f8c}
+.logo span{color:#173b40}
+.navlinks{display:flex;gap:20px;align-items:center;font-size:14px;font-weight:600}
+.navlinks a:hover{color:#087f8c}
+.container{max-width:1150px;margin:35px auto;padding:0 20px}
+.heading{margin-bottom:25px}
+.heading h1{font-size:29px;color:#173b40}
+.heading p{font-size:14px;color:#849397;margin-top:6px}
+.layout{display:grid;grid-template-columns:290px 1fr;gap:22px}
+.card{background:white;border:1px solid #e6eeee;border-radius:15px;padding:25px;margin-bottom:20px}
+.sidebar{text-align:center}
+.avatar{width:105px;height:105px;border-radius:50%;background:#dff5f2;display:grid;place-items:center;font-size:42px;color:#087f8c;margin:0 auto 15px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.sidebar h2{font-size:20px;color:#173b40}
+.email{font-size:13px;color:#89999c;margin:5px 0 15px;word-break:break-all}
+.plan-badge{display:inline-block;padding:6px 13px;background:#e3f7f1;color:#07845e;border-radius:30px;font-size:12px;font-weight:bold}
+.menu{margin-top:25px;text-align:left;border-top:1px solid #edf1f1;padding-top:15px}
+.menu a{display:block;padding:12px;border-radius:8px;font-size:14px;color:#52686c}
+.menu a:hover,.menu a.active{background:#eaf8f7;color:#087f8c;font-weight:bold}
+.menu .logout{color:#d44c4c}
+.card-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:22px}
+.card-title h2{font-size:19px;color:#173b40}
+.btn{border:0;border-radius:8px;background:#087f8c;color:white;padding:10px 17px;font-size:13px;font-weight:bold;cursor:pointer}
+.btn:hover{background:#066873}
+.btn-light{background:#eaf7f6;color:#087f8c}
+.btn-light:hover{background:#d9f0ed}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field label{display:block;font-size:12px;font-weight:bold;color:#63777b;margin-bottom:8px}
+.field input,.field select{width:100%;padding:13px;border:1px solid #e0e9e9;border-radius:8px;font-size:14px;outline:none;background:#fafdfe}
+.field input:focus,.field select:focus{border-color:#087f8c}
+.field input:disabled{background:#f2f5f5;color:#718184}
+.actions{display:flex;gap:10px;margin-top:23px;flex-wrap:wrap}
+.message{font-size:13px;margin-top:13px;min-height:18px;color:#07845e}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{background:#f2faf9;padding:18px;border-radius:11px}
+.stat small{color:#829397;font-size:12px}
+.stat h3{font-size:20px;color:#087f8c;margin-top:7px}
+.security-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:15px 0;border-bottom:1px solid #edf1f1}
+.security-row:last-child{border:0}
+.security-row strong{font-size:14px}
+.security-row p{font-size:12px;color:#849397;margin-top:5px}
+footer{text-align:center;padding:25px;color:#89999c;font-size:12px}
+@media(max-width:800px){
+ .layout{grid-template-columns:1fr}
+ .navlinks{gap:10px;font-size:12px;flex-wrap:wrap;justify-content:flex-end}
+}
+@media(max-width:520px){
+ .form-grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr}
+ .card{padding:19px}
+ .heading h1{font-size:24px}
+ .nav{align-items:flex-start}
+ .logo{font-size:19px}
+ .navlinks{max-width:180px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="nav">
+  <a class="logo" href="index.html">MediGuide <span>Global</span></a>
+  <nav class="navlinks">
+   <a href="dashboard.html">Dashboard</a>
+   <a href="index.html">Home</a>
+   <a href="pricing.html">Plans</a>
+  </nav>
+ </div>
+</header>
+
+<main class="container">
+
+ <div class="heading">
+  <h1>My Profile</h1>
+  <p>Manage your personal information and account settings.</p>
+ </div>
+
+ <div class="layout">
+
+  <aside>
+   <div class="card sidebar">
+    <div class="avatar" id="avatar">👤</div>
+    <h2 id="sideName">Your Name</h2>
+    <p class="email" id="sideEmail">your@email.com</p>
+    <span class="plan-badge" id="sidePlan">FREE PLAN</span>
+
+    <div class="menu">
+     <a href="dashboard.html">▦ Dashboard</a>
+     <a href="profile.html" class="active">👤 My Profile</a>
+     <a href="reminders.html">⏰ My Reminders</a>
+     <a href="pricing.html">💎 Subscription Plans</a>
+     <a href="index.html">⌂ Homepage</a>
+     <a href="#" class="logout" id="logout">↪ Logout</a>
+    </div>
+   </div>
+  </aside>
+
+  <div>
+
+   <div class="card">
+    <div class="card-title">
+     <h2>Personal Information</h2>
+     <button class="btn btn-light" id="editBtn">Edit Profile</button>
+    </div>
+
+    <form id="profileForm">
+     <div class="form-grid">
+      <div class="field">
+       <label>FULL NAME</label>
+       <input type="text" id="name" placeholder="Enter your name" disabled>
+      </div>
+      <div class="field">
+       <label>EMAIL ADDRESS</label>
+       <input type="email" id="email" placeholder="Enter your email" disabled>
+      </div>
+      <div class="field">
+       <label>MOBILE NUMBER</label>
+       <input type="tel" id="mobile" placeholder="Enter mobile number" maxlength="10" disabled>
+      </div>
+      <div class="field">
+       <label>COUNTRY</label>
+       <select id="country" disabled>
+        <option value="India">India</option>
+        <option value="United States">United States</option>
+        <option value="United Kingdom">United Kingdom</option>
+        <option value="Other">Other</option>
+       </select>
+      </div>
+     </div>
+
+     <div class="actions" id="actions" style="display:none">
+      <button class="btn" type="submit">Save Changes</button>
+      <button class="btn btn-light" type="button" id="cancelBtn">Cancel</button>
+     </div>
+     <p class="message" id="message"></p>
+    </form>
+   </div>
+
+   <div class="card">
+    <div class="card-title">
+     <h2>Account Overview</h2>
+    </div>
+    <div class="stats">
+     <div class="stat">
+      <small>Current Plan</small>
+      <h3 id="plan">Free</h3>
+     </div>
+     <div class="stat">
+      <small>Account Status</small>
+      <h3>Active*</h3>
+     </div>
+     <div class="stat">
+      <small>Member Since</small>
+      <h3 id="joined">Today</h3>
+     </div>
+    </div>
+    <p style="font-size:11px;color:#89999c;margin-top:15px">*Demo display only. Actual account status requires authentication and database integration.</p>
+   </div>
+
+   <div class="card">
+    <div class="card-title">
+     <h2>Account Security</h2>
+    </div>
+    <div class="security-row">
+     <div>
+      <strong>Password</strong>
+      <p>Manage your account password securely.</p>
+     </div>
+     <a class="btn btn-light" href="forgot-password.html">Reset Password</a>
+    </div>
+    <div class="security-row">
+     <div>
+      <strong>Privacy & Security</strong>
+      <p>Read how your information is handled.</p>
+     </div>
+     <a class="btn btn-light" href="privacy.html">View Policy</a>
+    </div>
+   </div>
+
+   <div class="card">
+    <div class="card-title">
+     <h2>Subscription</h2>
+    </div>
+    <p style="font-size:14px;color:#829397;margin-bottom:17px">Explore available plans and subscription features.</p>
+    <a href="pricing.html" class="btn">Explore Plans →</a>
+   </div>
+
+  </div>
+ </div>
+</main>
+
+<footer>© 2026 MediGuide Global. All rights reserved.</footer>
+
+<script>
+const fields=["name","email","mobile","country"];
+const form=document.getElementById("profileForm");
+const editBtn=document.getElementById("editBtn");
+const actions=document.getElementById("actions");
+const message=document.getElementById("message");
+
+function loadProfile(){
+ const profile=JSON.parse(localStorage.getItem("mg_profile")||"{}");
+ document.getElementById("name").value=profile.name||"";
+ document.getElementById("email").value=profile.email||"";
+ document.getElementById("mobile").value=profile.mobile||"";
+ document.getElementById("country").value=profile.country||"India";
+ document.getElementById("sideName").textContent=profile.name||"Your Name";
+ document.getElementById("sideEmail").textContent=profile.email||"your@email.com";
+ document.getElementById("plan").textContent=profile.plan||"Free";
+ document.getElementById("sidePlan").textContent=(profile.plan||"Free").toUpperCase()+" PLAN";
+ document.getElementById("joined").textContent=profile.joined||"Not available";
+ if(profile.photo){
+  document.getElementById("avatar").innerHTML='<img src="'+profile.photo+'" alt="Profile photo">';
+ }
+}
+
+function setEditing(enabled){
+ fields.forEach(id=>document.getElementById(id).disabled=!enabled);
+ actions.style.display=enabled?"flex":"none";
+ editBtn.style.display=enabled?"none":"inline-block";
+}
+
+editBtn.addEventListener("click",()=>{
+ setEditing(true);
+ message.textContent="";
+});
+
+document.getElementById("cancelBtn").addEventListener("click",()=>{
+ loadProfile();
+ setEditing(false);
+ message.textContent="";
+});
+
+form.addEventListener("submit",e=>{
+ e.preventDefault();
+ const mobile=document.getElementById("mobile").value.trim();
+ if(mobile && !/^[0-9]{10}$/.test(mobile)){
+  message.style.color="#c0392b";
+  message.textContent="Please enter a valid 10-digit mobile number.";
+  return;
+ }
+
+ const old=JSON.parse(localStorage.getItem("mg_profile")||"{}");
+ const profile={
+  ...old,
+  name:document.getElementById("name").value.trim(),
+  email:document.getElementById("email").value.trim(),
+  mobile,
+  country:document.getElementById("country").value
+ };
+ localStorage.setItem("mg_profile",JSON.stringify(profile));
+ loadProfile();
+ setEditing(false);
+ message.style.color="#07845e";
+ message.textContent="Profile changes saved in this browser.";
+});
+
+document.getElementById("logout").addEventListener("click",e=>{
+ e.preventDefault();
+ alert("Actual logout will work after Firebase Authentication is connected.");
+});
+
+loadProfile();
+</script>
+</body>
+</html>
