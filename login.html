@@ -6,290 +6,149 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login | MediGuide Global</title>
   <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #eaf3ff, #f5f8ff);
-      color: #17243a;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 430px;
-      padding: 35px;
-      background: white;
-      border-radius: 18px;
-      box-shadow: 0 12px 45px rgba(30,60,100,.12);
-    }
-
-    .logo {
-      text-align: center;
-      font-size: 26px;
-      font-weight: 800;
-      color: #1769d2;
-    }
-
-    h1 {
-      text-align: center;
-      font-size: 25px;
-      margin: 25px 0 8px;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: #718096;
-      font-size: 14px;
-      margin-bottom: 28px;
-    }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: bold;
-      margin: 16px 0 7px;
-    }
-
-    input {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid #dce3ed;
-      border-radius: 9px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    input:focus {
-      border-color: #2476df;
-      box-shadow: 0 0 0 3px rgba(36,118,223,.10);
-    }
-
-    .forgot {
-      text-align: right;
-      margin: 12px 0 20px;
-      font-size: 13px;
-    }
-
-    a {
-      color: #1769d2;
-      text-decoration: none;
-    }
-
-    button {
-      width: 100%;
-      padding: 14px;
-      border: 0;
-      border-radius: 9px;
-      background: #1769d2;
-      color: white;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:hover { background: #1056b5; }
-    button:disabled { opacity: .65; cursor: not-allowed; }
-
-    #message {
-      display: none;
-      padding: 12px;
-      border-radius: 8px;
-      margin: 15px 0;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .error {
-      display: block !important;
-      background: #fff0f0;
-      color: #b42318;
-    }
-
-    .success {
-      display: block !important;
-      background: #e8f8ef;
-      color: #176b3a;
-    }
-
-    .register {
-      text-align: center;
-      margin-top: 23px;
-      font-size: 13px;
-      color: #64748b;
-    }
-
-    .footer {
-      text-align: center;
-      margin-top: 25px;
-      color: #9aa4b2;
-      font-size: 11px;
-    }
-
-    @media(max-width:480px) {
-      .container { padding: 25px 20px; }
-    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#eaf4ff,#f5f8fc);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;color:#172b4d}
+    .card{width:100%;max-width:420px;background:#fff;padding:34px;border-radius:18px;box-shadow:0 15px 45px rgba(20,50,90,.12)}
+    .logo{text-align:center;margin-bottom:25px}
+    .logo-mark{width:58px;height:58px;margin:auto auto 12px;background:#1769e0;color:#fff;border-radius:16px;display:grid;place-items:center;font-size:30px;font-weight:bold}
+    h1{font-size:25px;margin:0 0 7px;text-align:center}
+    .sub{text-align:center;color:#718096;font-size:14px;margin:0 0 26px}
+    label{display:block;font-size:14px;font-weight:600;margin:16px 0 7px}
+    input{width:100%;padding:13px 14px;border:1px solid #d9e2ef;border-radius:9px;font-size:15px;outline:none}
+    input:focus{border-color:#1769e0;box-shadow:0 0 0 3px #1769e01a}
+    .password-wrap{position:relative}
+    .password-wrap input{padding-right:65px}
+    .show{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:none;color:#1769e0;cursor:pointer;font-weight:600}
+    .forgot{text-align:right;margin-top:10px;font-size:13px}
+    a{color:#1769e0;text-decoration:none}
+    .btn{width:100%;margin-top:22px;padding:14px;border:0;border-radius:9px;background:#1769e0;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+    .btn:disabled{opacity:.65;cursor:not-allowed}
+    .message{display:none;padding:11px;border-radius:8px;margin-top:15px;font-size:13px;line-height:1.5}
+    .error{display:block;background:#fff0f0;color:#b42318}
+    .success{display:block;background:#eaf8ef;color:#18733b}
+    .bottom{text-align:center;font-size:14px;color:#667085;margin-top:22px}
+    .back{text-align:center;margin-top:20px;font-size:13px}
   </style>
 </head>
-
 <body>
-
-<div class="container">
-
-  <div class="logo">MediGuide Global</div>
-
-  <h1>Welcome Back</h1>
-  <p class="subtitle">Login to access your account</p>
-
-  <form id="loginForm">
-
-    <label for="email">Email Address</label>
-    <input
-      type="email"
-      id="email"
-      placeholder="Enter your registered email"
-      autocomplete="email"
-      required
-    >
-
-    <label for="password">Password</label>
-    <input
-      type="password"
-      id="password"
-      placeholder="Enter your password"
-      autocomplete="current-password"
-      required
-    >
-
-    <div class="forgot">
-      <a href="forgot-password.html">Forgot Password?</a>
+  <main class="card">
+    <div class="logo">
+      <div class="logo-mark">M</div>
+      <h1>MediGuide Global</h1>
+      <p class="sub">Sign in to access your account</p>
     </div>
 
-    <div id="message" role="status" aria-live="polite"></div>
+    <form id="loginForm">
+      <label for="email">Email Address</label>
+      <input id="email" type="email" placeholder="Enter your email" autocomplete="email" required>
 
-    <button type="submit" id="loginBtn">Login</button>
+      <label for="password">Password</label>
+      <div class="password-wrap">
+        <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+        <button class="show" type="button" id="togglePassword">Show</button>
+      </div>
 
-  </form>
+      <div class="forgot">
+        <a href="forgot-password.html">Forgot password?</a>
+      </div>
 
-  <div class="register">
-    Don't have an account?
-    <a href="register.html">Create Account</a>
-  </div>
+      <div id="message" class="message" role="alert"></div>
+      <button class="btn" id="loginBtn" type="submit">Login to Account</button>
+    </form>
 
-  <div class="footer">
-    © 2026 MediGuide Global. All rights reserved.
-  </div>
+    <div class="bottom">
+      Don't have an account? <a href="register.html">Create Account</a>
+    </div>
+    <div class="back"><a href="index.html">← Back to Home</a></div>
+  </main>
 
-</div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getAuth,
+      setPersistence,
+      browserLocalPersistence,
+      onAuthStateChanged,
+      signInWithEmailAndPassword
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-<script type="module">
+    const firebaseConfig = {
+      apiKey: "AIzaSyCt2haXRAL8YQ6mXA5SJTc8Fm49ZdOhHiM",
+      authDomain: "mediguide-global.firebaseapp.com",
+      projectId: "mediguide-global",
+      storageBucket: "mediguide-global.firebasestorage.app",
+      messagingSenderId: "491849692789",
+      appId: "1:491849692789:web:fe40513da3474b796aea3c",
+      measurementId: "G-R0E2536M76"
+    };
 
-  import { initializeApp } from
-    "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
 
-  import {
-    getAuth,
-    signInWithEmailAndPassword,
-    setPersistence,
-    browserLocalPersistence
-  } from
-    "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    const form = document.getElementById("loginForm");
+    const button = document.getElementById("loginBtn");
+    const message = document.getElementById("message");
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyCt2haXRAL8YQ6mXA5SJTc8Fm49ZdOhHiM",
-    authDomain: "mediguide-global.firebaseapp.com",
-    projectId: "mediguide-global",
-    storageBucket: "mediguide-global.firebasestorage.app",
-    messagingSenderId: "491849692789",
-    appId: "1:491849692789:web:fe40513da3474b796aea3c",
-    measurementId: "G-R0E2536M76"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-
-  const form = document.getElementById("loginForm");
-  const button = document.getElementById("loginBtn");
-  const message = document.getElementById("message");
-
-  function showMessage(text, type) {
-    message.textContent = text;
-    message.className = type;
-  }
-
-  function getError(error) {
-    switch (error.code) {
-      case "auth/invalid-email":
-        return "Please enter a valid email address.";
-
-      case "auth/user-not-found":
-        return "No account found with this email. Please register first.";
-
-      case "auth/wrong-password":
-        return "Incorrect password. Please try again.";
-
-      case "auth/invalid-credential":
-        return "Incorrect email or password. Please check your details.";
-
-      case "auth/user-disabled":
-        return "This account has been disabled. Contact support.";
-
-      case "auth/too-many-requests":
-        return "Too many attempts. Please try again later.";
-
-      case "auth/network-request-failed":
-        return "Network error. Check your internet connection.";
-
-      case "auth/api-key-not-valid":
-        return "Firebase API key is invalid. Check Firebase configuration.";
-
-      default:
-        return error.message || "Login failed. Please try again.";
-    }
-  }
-
-  form.addEventListener("submit", async (event) => {
-
-    event.preventDefault();
-
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-
-    button.disabled = true;
-    button.textContent = "Logging in...";
-    message.className = "";
-    message.textContent = "";
-
-    try {
-
-      await setPersistence(auth, browserLocalPersistence);
-
-      await signInWithEmailAndPassword(auth, email, password);
-
-      showMessage("Login successful! Opening your dashboard...", "success");
-
-      setTimeout(() => {
-        window.location.href = "dashboard.html";
-      }, 900);
-
-    } catch (error) {
-
-      console.error("Login error:", error);
-      showMessage(getError(error), "error");
-
-      button.disabled = false;
-      button.textContent = "Login";
-
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "message " + type;
     }
 
-  });
+    // If the user is already logged in, open Dashboard.
+    onAuthStateChanged(auth, user => {
+      if (user) {
+        window.location.replace("dashboard.html");
+      }
+    });
 
-</script>
+    document.getElementById("togglePassword").addEventListener("click", () => {
+      const field = document.getElementById("password");
+      const visible = field.type === "password";
+      field.type = visible ? "text" : "password";
+      document.getElementById("togglePassword").textContent = visible ? "Hide" : "Show";
+    });
 
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      if (!email || !password) {
+        showMessage("Please enter your email and password.", "error");
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Signing in...";
+      message.className = "message";
+
+      try {
+        await setPersistence(auth, browserLocalPersistence);
+        await signInWithEmailAndPassword(auth, email, password);
+
+        showMessage("Login successful. Opening your dashboard...", "success");
+        window.location.replace("dashboard.html");
+      } catch (error) {
+        let errorText = "Login failed. Please try again.";
+
+        if (error.code === "auth/invalid-credential" ||
+            error.code === "auth/wrong-password" ||
+            error.code === "auth/user-not-found") {
+          errorText = "Email or password is incorrect.";
+        } else if (error.code === "auth/invalid-email") {
+          errorText = "Please enter a valid email address.";
+        } else if (error.code === "auth/too-many-requests") {
+          errorText = "Too many attempts. Please try again later.";
+        } else if (error.code === "auth/network-request-failed") {
+          errorText = "Network error. Check your internet connection.";
+        }
+
+        showMessage(errorText, "error");
+        button.disabled = false;
+        button.textContent = "Login to Account";
+      }
+    });
+  </script>
 </body>
 </html>
