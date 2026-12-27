@@ -1,432 +1,200 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071b32">
-<title>Medicine Search | MediGuide Global</title>
-<meta name="description" content="Search medicines and explore general medicine information on MediGuide Global.">
+const API_URL =
+  "https://mediguide-ai-api.premchandraoffice324.workers.dev";
 
-<style>
-:root{
- --navy:#071b32;
- --blue:#1479ed;
- --cyan:#24c5c9;
- --bg:#f4f7fb;
- --text:#192e48;
- --muted:#718198;
- --border:#e5ebf3;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-body{
- font-family:Arial,Helvetica,sans-serif;
- background:var(--bg);
- color:var(--text);
- line-height:1.6;
-}
-a{text-decoration:none;color:inherit}
-header{
- background:white;
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:17px 6%;
- box-shadow:0 2px 15px #071b3210;
- position:sticky;
- top:0;
- z-index:10;
-}
-.logo{font-size:22px;font-weight:800;color:var(--navy)}
-.logo span{color:var(--blue)}
-nav{display:flex;gap:24px;align-items:center}
-nav a{font-size:14px;color:#52647c;font-weight:600}
-nav a:hover{color:var(--blue)}
-.btn{
- border:0;background:var(--blue);color:white;
- padding:12px 20px;border-radius:9px;
- font-weight:700;cursor:pointer;
-}
-.btn:hover{background:#075fc7}
-.hero{
- background:linear-gradient(120deg,#071b32,#124c80,#087d91);
- color:white;text-align:center;padding:65px 20px 75px;
-}
-.hero .tag{
- display:inline-block;background:#ffffff20;
- border:1px solid #ffffff35;
- padding:7px 15px;border-radius:30px;
- font-size:13px;margin-bottom:16px;
-}
-.hero h1{font-size:clamp(30px,5vw,46px);margin-bottom:12px}
-.hero p{color:#d9e9f5;max-width:650px;margin:0 auto 28px}
-.search-area{
- display:flex;background:white;max-width:680px;
- margin:auto;padding:7px;border-radius:12px;
- box-shadow:0 12px 35px #0002;
-}
-.search-area input{
- flex:1;min-width:0;border:0;outline:0;
- padding:14px;font-size:15px;color:#172b45;
-}
-.search-area button{padding:13px 24px}
-.container{max-width:1150px;margin:auto;padding:45px 22px}
-.heading{margin-bottom:22px}
-.heading h2{font-size:25px;color:var(--navy)}
-.heading p{font-size:14px;color:var(--muted)}
-.categories{
- display:grid;grid-template-columns:repeat(6,1fr);gap:13px;
- margin-bottom:42px;
-}
-.category{
- background:white;border:1px solid var(--border);
- border-radius:13px;padding:18px 10px;text-align:center;
- cursor:pointer;transition:.2s;
-}
-.category:hover,.category.active{
- border-color:var(--blue);
- background:#edf5ff;
- transform:translateY(-3px);
-}
-.category .icon{font-size:28px}
-.category b{display:block;font-size:13px;margin-top:7px}
-.results-head{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:18px;gap:10px;
-}
-.results-head h2{font-size:23px;color:var(--navy)}
-.results-head span{font-size:13px;color:var(--muted)}
-.medicine-grid{
- display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
-}
-.card{
- background:white;border:1px solid var(--border);
- border-radius:15px;padding:22px;
- transition:.2s;
-}
-.card:hover{box-shadow:0 10px 30px #102b4910;transform:translateY(-3px)}
-.med-top{display:flex;gap:14px;align-items:center;margin-bottom:15px}
-.med-icon{
- width:55px;height:55px;display:grid;place-items:center;
- background:#eaf3ff;border-radius:13px;font-size:28px;
- flex-shrink:0;
-}
-.card h3{font-size:17px;color:var(--navy)}
-.generic{font-size:12px;color:var(--muted)}
-.badge{
- display:inline-block;background:#e8f5ff;color:#1479c9;
- padding:4px 9px;border-radius:20px;font-size:11px;
- margin-bottom:12px;
-}
-.card p{font-size:13px;color:#64758b;margin-bottom:15px}
-.card button{
- background:#eef5ff;color:#126bd0;
- border:1px solid #dceaff;border-radius:8px;
- padding:10px 13px;font-weight:700;cursor:pointer;
- width:100%;
-}
-.card button:hover{background:#dceaff}
-.empty{
- grid-column:1/-1;text-align:center;background:white;
- border:1px solid var(--border);padding:40px;border-radius:15px;
- color:var(--muted);
-}
-.disclaimer{
- margin-top:35px;background:#fff8e9;
- border:1px solid #f0dfb9;color:#765b27;
- border-radius:12px;padding:18px;font-size:13px;
-}
-footer{
- background:#06172a;color:#b9c8d9;
- padding:35px 6%;text-align:center;margin-top:35px;
-}
-footer a{color:white;margin:0 10px;font-size:13px}
-footer p{font-size:13px;margin-top:15px}
-.modal{
- display:none;position:fixed;inset:0;
- background:#06172abf;z-index:30;
- align-items:center;justify-content:center;padding:18px;
-}
-.modal.show{display:flex}
-.modal-box{
- background:white;width:100%;max-width:570px;
- max-height:85vh;overflow:auto;padding:28px;
- border-radius:17px;position:relative;
-}
-.close{
- position:absolute;right:17px;top:12px;
- border:0;background:#eef2f7;border-radius:50%;
- width:33px;height:33px;cursor:pointer;font-size:19px;
-}
-.modal-box h2{color:var(--navy);margin:10px 0}
-.detail-block{padding:15px 0;border-bottom:1px solid var(--border)}
-.detail-block h4{color:#1479ed;margin-bottom:5px}
-.detail-block p{font-size:14px;color:#65758b}
-@media(max-width:800px){
- .categories{grid-template-columns:repeat(3,1fr)}
- .medicine-grid{grid-template-columns:repeat(2,1fr)}
- nav{gap:12px;overflow:auto}
-}
-@media(max-width:520px){
- header{flex-wrap:wrap;gap:12px}
- nav{width:100%;order:3}
- nav a{white-space:nowrap}
- .medicine-grid{grid-template-columns:1fr}
- .search-area input{padding:10px}
- .search-area button{padding:10px}
- .container{padding:35px 15px}
-}
-</style>
-</head>
+let currentResults = [];
+let searchTimer = null;
+let searchController = null;
+let requestNumber = 0;
 
-<body>
-
-<header>
- <a href="index.html" class="logo">MediGuide<span> Global</span></a>
- <nav>
-  <a href="index.html">Home</a>
-  <a href="medicine.html">Medicine Search</a>
-  <a href="index.html#tools">Health Tools</a>
-  <a href="index.html#pricing">Pricing</a>
- </nav>
- <a href="index.html#account" class="btn">Login</a>
-</header>
-
-<section class="hero">
- <div class="tag">✦ Medicine Information Center</div>
- <h1>Find Medicine Information</h1>
- <p>Search medicine names and explore general educational information in one place.</p>
-
- <div class="search-area">
-  <input type="search" id="searchInput"
-   placeholder="Search medicine name..."
-   oninput="renderMedicines()">
-  <button class="btn" onclick="renderMedicines()">Search</button>
- </div>
-</section>
-
-<main class="container">
-
- <div class="heading">
-  <h2>Browse Categories</h2>
-  <p>Choose a category to explore sample medicine entries.</p>
- </div>
-
- <div class="categories">
-  <div class="category active" onclick="filterCategory('All',this)">
-   <div class="icon">💊</div><b>All</b>
-  </div>
-  <div class="category" onclick="filterCategory('Pain Relief',this)">
-   <div class="icon">🩹</div><b>Pain Relief</b>
-  </div>
-  <div class="category" onclick="filterCategory('Antibiotics',this)">
-   <div class="icon">🧫</div><b>Antibiotics</b>
-  </div>
-  <div class="category" onclick="filterCategory('Vitamins',this)">
-   <div class="icon">🍊</div><b>Vitamins</b>
-  </div>
-  <div class="category" onclick="filterCategory('Digestive',this)">
-   <div class="icon">🌿</div><b>Digestive</b>
-  </div>
-  <div class="category" onclick="filterCategory('Allergy',this)">
-   <div class="icon">🤧</div><b>Allergy</b>
-  </div>
- </div>
-
- <div class="results-head">
-  <h2>Medicine Directory</h2>
-  <span id="resultCount">0 entries</span>
- </div>
-
- <div class="medicine-grid" id="medicineGrid"></div>
-
- <div class="disclaimer">
-  <b>Important Medical Disclaimer:</b>
-  This directory currently contains demonstration entries, not a
-  verified medical database. Information is for educational purposes
-  only. Do not use it to diagnose, select, start, stop or change
-  medicines. Consult a qualified doctor or pharmacist.
- </div>
-
-</main>
-
-<footer>
- <h3 style="color:white">MediGuide Global</h3>
- <p>Your Digital Health Information Companion</p>
- <div style="margin-top:15px">
-  <a href="index.html">Home</a>
-  <a href="index.html#pricing">Plans</a>
-  <a href="#">Privacy</a>
-  <a href="#">Terms</a>
- </div>
- <p>© 2026 MediGuide Global. All rights reserved.</p>
-</footer>
-
-<div class="modal" id="medicineModal" onclick="outsideClose(event)">
- <div class="modal-box">
-  <button class="close" onclick="closeModal()">×</button>
-  <div id="modalContent"></div>
- </div>
-</div>
-
-<script>
-const medicines = [
- {
-  name:"Paracetamol",
-  generic:"Paracetamol",
-  category:"Pain Relief",
-  type:"Pain relief / Fever",
-  description:"A commonly used medicine. This sample entry is for educational identification only.",
-  uses:"Used for pain and fever relief when advised appropriately by a healthcare professional.",
-  warnings:"Excessive use can cause serious liver damage. Check other medicines for the same ingredient.",
-  sideEffects:"Possible side effects and risks depend on the person and the product."
- },
- {
-  name:"Ibuprofen",
-  generic:"Ibuprofen",
-  category:"Pain Relief",
-  type:"NSAID",
-  description:"An anti-inflammatory medicine used in certain pain conditions.",
-  uses:"May be used for pain, inflammation and fever under appropriate guidance.",
-  warnings:"May not be suitable for people with stomach ulcers, kidney problems or certain other conditions.",
-  sideEffects:"Stomach discomfort and other adverse effects may occur."
- },
- {
-  name:"Amoxicillin",
-  generic:"Amoxicillin",
-  category:"Antibiotics",
-  type:"Antibiotic",
-  description:"A prescription antibiotic belonging to the penicillin family.",
-  uses:"Used for certain bacterial infections when prescribed.",
-  warnings:"Prescription medicine. It does not treat viral infections. Allergy to penicillin is important.",
-  sideEffects:"Diarrhoea, nausea, rash and allergic reactions can occur."
- },
- {
-  name:"Vitamin D3",
-  generic:"Cholecalciferol",
-  category:"Vitamins",
-  type:"Vitamin supplement",
-  description:"A form of vitamin D involved in calcium absorption and bone health.",
-  uses:"May be used to prevent or treat vitamin D deficiency under professional guidance.",
-  warnings:"Excessive intake can cause harmful calcium levels.",
-  sideEffects:"High intake may cause nausea, weakness and other problems."
- },
- {
-  name:"Vitamin B12",
-  generic:"Cobalamin",
-  category:"Vitamins",
-  type:"Vitamin supplement",
-  description:"An essential vitamin involved in nerve function and red blood cell formation.",
-  uses:"Used in the prevention or treatment of vitamin B12 deficiency.",
-  warnings:"The cause of deficiency should be evaluated by a healthcare professional.",
-  sideEffects:"Side effects vary by product and individual."
- },
- {
-  name:"Cetirizine",
-  generic:"Cetirizine",
-  category:"Allergy",
-  type:"Antihistamine",
-  description:"An antihistamine commonly used for allergy symptoms.",
-  uses:"May relieve sneezing, itching and runny nose associated with allergies.",
-  warnings:"Can cause drowsiness in some people. Check suitability before driving.",
-  sideEffects:"Drowsiness, dry mouth and tiredness may occur."
- },
- {
-  name:"Omeprazole",
-  generic:"Omeprazole",
-  category:"Digestive",
-  type:"Acid-reducing medicine",
-  description:"A proton pump inhibitor that reduces stomach acid.",
-  uses:"Used for certain acid-related digestive conditions.",
-  warnings:"Persistent symptoms require medical evaluation. Long-term use needs professional review.",
-  sideEffects:"Headache, stomach discomfort and nausea may occur."
- }
-];
-
-let activeCategory="All";
-
-function filterCategory(category,element){
- activeCategory=category;
- document.querySelectorAll(".category").forEach(el=>el.classList.remove("active"));
- element.classList.add("active");
- renderMedicines();
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
 }
 
-function renderMedicines(){
- const query=document.getElementById("searchInput").value.toLowerCase().trim();
- const filtered=medicines.filter(m=>{
-  const matchesQuery=(m.name+" "+m.generic+" "+m.category).toLowerCase().includes(query);
-  const matchesCategory=activeCategory==="All"||m.category===activeCategory;
-  return matchesQuery&&matchesCategory;
- });
+function renderMedicines() {
+  clearTimeout(searchTimer);
 
- document.getElementById("resultCount").textContent=filtered.length+" entries";
+  searchTimer = setTimeout(() => {
+    searchMedicines();
+  }, 400);
+}
 
- const grid=document.getElementById("medicineGrid");
+async function searchMedicines() {
+  const input = document.getElementById("searchInput");
+  const grid = document.getElementById("medicineGrid");
+  const count = document.getElementById("resultCount");
 
- if(filtered.length===0){
-  grid.innerHTML='<div class="empty">No matching sample entries found. Try another medicine name.</div>';
-  return;
- }
+  const query = input.value.trim();
+  const thisRequest = ++requestNumber;
 
- grid.innerHTML=filtered.map((m,index)=>`
-  <article class="card">
-   <div class="med-top">
-    <div class="med-icon">💊</div>
-    <div>
-     <h3>${m.name}</h3>
-     <div class="generic">${m.generic}</div>
+  if (searchController) {
+    searchController.abort();
+  }
+
+  if (query.length < 2) {
+    currentResults = [];
+    count.textContent = "0 entries";
+    grid.innerHTML =
+      '<div class="empty">Search karne ke liye medicine ka naam likhein (minimum 2 characters).</div>';
+    return;
+  }
+
+  searchController = new AbortController();
+
+  count.textContent = "Searching...";
+  grid.innerHTML =
+    '<div class="empty">Live medicine database se results aa rahe hain...</div>';
+
+  try {
+    const response = await fetch(
+      `${API_URL}/medicine/search?q=${encodeURIComponent(query)}`,
+      {
+        method: "GET",
+        signal: searchController.signal
+      }
+    );
+
+    const data = await response.json();
+
+    if (thisRequest !== requestNumber) return;
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Medicine search failed");
+    }
+
+    currentResults = Array.isArray(data.medicines)
+      ? data.medicines
+      : [];
+
+    count.textContent = `${currentResults.length} results`;
+
+    if (currentResults.length === 0) {
+      grid.innerHTML =
+        '<div class="empty">No medicine found in this database. Try another spelling or name.</div>';
+      return;
+    }
+
+    grid.innerHTML = currentResults.map((medicine, index) => `
+      <article class="card">
+        <div class="med-top">
+          <div class="med-icon">💊</div>
+          <div>
+            <h3>${escapeHTML(medicine.name)}</h3>
+            <div class="generic">Live database result</div>
+          </div>
+        </div>
+
+        <span class="badge">${escapeHTML(medicine.source)}</span>
+
+        <p>
+          Database type: ${escapeHTML(medicine.type)}<br>
+          Country: ${escapeHTML(medicine.sourceCountry)}
+        </p>
+
+        <button onclick="showDetails(${index})">
+          View Information →
+        </button>
+      </article>
+    `).join("");
+
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    if (thisRequest !== requestNumber) return;
+
+    currentResults = [];
+    count.textContent = "Search error";
+
+    grid.innerHTML = `
+      <div class="empty">
+        ${escapeHTML(error.message || "Unable to connect to medicine database.")}
+        <br><br>
+        Please try again.
+      </div>
+    `;
+  }
+}
+
+function filterCategory(category, element) {
+  document.querySelectorAll(".category").forEach(el => {
+    el.classList.remove("active");
+  });
+
+  if (element) element.classList.add("active");
+
+  document.getElementById("medicineGrid").innerHTML = `
+    <div class="empty">
+      Current live database supports medicine-name search.
+      Category filtering will be added when category data is available.
+      <br><br>
+      Search a medicine name above.
     </div>
-   </div>
-   <span class="badge">${m.category}</span>
-   <p>${m.description}</p>
-   <button onclick="showDetails('${m.name}')">View Information →</button>
-  </article>
- `).join("");
+  `;
 }
 
-function showDetails(name){
- const m=medicines.find(item=>item.name===name);
- if(!m)return;
+function showDetails(index) {
+  const medicine = currentResults[index];
 
- document.getElementById("modalContent").innerHTML=`
-  <span class="badge">${m.category}</span>
-  <h2>${m.name}</h2>
-  <p style="color:#718198;font-size:13px">${m.type}</p>
+  if (!medicine) return;
 
-  <div class="detail-block">
-   <h4>General Information</h4>
-   <p>${m.description}</p>
-  </div>
-  <div class="detail-block">
-   <h4>Common Uses</h4>
-   <p>${m.uses}</p>
-  </div>
-  <div class="detail-block">
-   <h4>Warnings & Precautions</h4>
-   <p>${m.warnings}</p>
-  </div>
-  <div class="detail-block">
-   <h4>Possible Side Effects</h4>
-   <p>${m.sideEffects}</p>
-  </div>
-  <p style="margin-top:18px;font-size:12px;color:#9a6b27">
-   Educational sample only. Always consult a qualified healthcare professional.
-  </p>
- `;
- document.getElementById("medicineModal").classList.add("show");
+  document.getElementById("modalContent").innerHTML = `
+    <span class="badge">${escapeHTML(medicine.source)}</span>
+
+    <h2>${escapeHTML(medicine.name)}</h2>
+
+    <p style="color:#718198;font-size:13px">
+      Database type: ${escapeHTML(medicine.type)}
+    </p>
+
+    <div class="detail-block">
+      <h4>Database Information</h4>
+      <p>Medicine name returned by the live database.</p>
+    </div>
+
+    <div class="detail-block">
+      <h4>Data Source</h4>
+      <p>${escapeHTML(medicine.source)}</p>
+    </div>
+
+    <div class="detail-block">
+      <h4>Source Country</h4>
+      <p>${escapeHTML(medicine.sourceCountry)}</p>
+    </div>
+
+    <div class="detail-block">
+      <h4>Medical Information</h4>
+      <p>
+        This API response currently provides medicine-name information only.
+        Dosage, uses, warnings and side effects have not been verified
+        by this search endpoint.
+      </p>
+    </div>
+
+    <p style="margin-top:18px;font-size:12px;color:#9a6b27">
+      Educational information only. Consult a qualified doctor or pharmacist.
+    </p>
+  `;
+
+  document.getElementById("medicineModal").classList.add("show");
 }
 
-function closeModal(){
- document.getElementById("medicineModal").classList.remove("show");
+function closeModal() {
+  document.getElementById("medicineModal").classList.remove("show");
 }
 
-function outsideClose(event){
- if(event.target.id==="medicineModal")closeModal();
+function outsideClose(event) {
+  if (event.target.id === "medicineModal") {
+    closeModal();
+  }
 }
 
-renderMedicines();
-</script>
+// Initial page state
+document.getElementById("resultCount").textContent = "0 entries";
 
-</body>
-</html>
+document.getElementById("medicineGrid").innerHTML =
+  '<div class="empty">Search for a medicine to see live database results.</div>';
