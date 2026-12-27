@@ -2,285 +2,368 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Dashboard | MediGuide Global</title>
-<style>
-:root{
-  --navy:#10243e;
-  --blue:#1769d2;
-  --cyan:#12b8c8;
-  --bg:#f3f7fc;
-  --muted:#718096;
-  --border:#e3eaf2;
-  --green:#15966b;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#26374b}
-button{cursor:pointer;font-family:inherit}
-.sidebar{
-  width:245px;position:fixed;left:0;top:0;bottom:0;
-  background:var(--navy);color:white;padding:25px 17px;
-  display:flex;flex-direction:column;z-index:5;
-}
-.logo{font-size:22px;font-weight:800;padding:0 10px 30px}
-.logo span{color:#35d2df}
-.menu-title{font-size:10px;color:#91a8c2;padding:15px 12px 8px;letter-spacing:1.5px}
-.nav-link{
-  display:block;text-decoration:none;color:#c9d8e9;
-  padding:12px;border-radius:8px;font-size:14px;margin:3px 0;
-}
-.nav-link:hover,.nav-link.active{background:#24496f;color:white}
-.sidebar-bottom{margin-top:auto;border-top:1px solid #38516d;padding-top:15px}
-.main{margin-left:245px;min-height:100vh}
-.topbar{
-  background:white;padding:17px 30px;display:flex;
-  justify-content:space-between;align-items:center;
-  border-bottom:1px solid var(--border);gap:15px;
-}
-.topbar h2{font-size:18px;margin:0;color:var(--navy)}
-.user{display:flex;align-items:center;gap:10px;font-size:13px}
-.avatar{width:37px;height:37px;background:#dcecff;color:var(--blue);border-radius:50%;display:grid;place-items:center;font-weight:bold}
-.content{padding:27px;max-width:1300px;margin:auto}
-.welcome{
-  padding:26px;border-radius:14px;color:white;
-  background:linear-gradient(115deg,#12345c,#1769d2);
-  display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;
-}
-.welcome h1{font-size:25px;margin:0 0 8px}
-.welcome p{margin:0;color:#dceaff;font-size:14px}
-.welcome small{color:#c6e7ff}
-.btn-white{background:white;color:var(--blue);border:0;border-radius:8px;padding:12px 17px;font-weight:bold}
-.section-title{font-size:18px;color:var(--navy);margin:27px 0 15px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:20px}
-.stat,.panel,.quick-card{
-  background:white;border:1px solid var(--border);border-radius:12px;padding:19px;
-}
-.stat small{color:var(--muted);font-size:12px}
-.stat strong{display:block;color:var(--navy);font-size:27px;margin-top:10px}
-.stat .icon{font-size:22px;margin-bottom:9px}
-.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:17px}
-.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.quick-card{text-decoration:none;color:inherit;transition:.2s}
-.quick-card:hover{border-color:#9bc6f5;transform:translateY(-2px)}
-.quick-card .ico{font-size:25px;margin-bottom:12px}
-.quick-card h3{font-size:14px;margin:0 0 7px;color:var(--navy)}
-.quick-card p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}
-.panel h3{font-size:16px;margin:0 0 15px;color:var(--navy)}
-.reminder{
-  padding:13px 0;border-bottom:1px solid var(--border);
-  display:flex;justify-content:space-between;gap:10px;align-items:center;
-}
-.reminder:last-child{border:0}
-.reminder b{font-size:13px}
-.reminder small{display:block;color:var(--muted);margin-top:5px;font-size:12px}
-.status{font-size:11px;padding:6px 9px;border-radius:20px;background:#e8f2ff;color:#1769d2}
-.status.done{background:#e4f7ef;color:var(--green)}
-.action{
-  display:inline-block;background:#edf4fd;color:#1769d2;
-  border-radius:7px;padding:9px 12px;text-decoration:none;font-size:12px;font-weight:bold;
-}
-.empty{font-size:13px;color:var(--muted);line-height:1.7;padding:10px 0}
-.activity{font-size:12px;color:var(--muted);line-height:1.8}
-.activity strong{color:#34495e}
-.profile-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
-.profile-row:last-child{border:0}
-.profile-row span{color:var(--muted)}
-.notice{font-size:11px;color:var(--muted);margin-top:22px;line-height:1.6}
-.footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
-.mobile-menu{display:none;border:0;background:#edf4fd;color:var(--navy);padding:9px 12px;border-radius:7px}
-@media(max-width:1000px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .grid{grid-template-columns:1fr}
-}
-@media(max-width:700px){
-  .sidebar{transform:translateX(-100%);transition:.25s}
-  .sidebar.open{transform:translateX(0)}
-  .main{margin-left:0}
-  .mobile-menu{display:block}
-  .topbar{padding:14px 17px}
-  .content{padding:17px}
-  .quick-grid{grid-template-columns:repeat(2,1fr)}
-  .welcome h1{font-size:21px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | MediGuide Global</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172b4d}
+    a{text-decoration:none;color:inherit}
+    .layout{display:flex;min-height:100vh}
+    .sidebar{width:250px;background:#102c54;color:#fff;padding:24px 16px;flex-shrink:0}
+    .brand{font-size:21px;font-weight:800;padding:5px 10px 28px}
+    .brand span{color:#66b5ff}
+    .nav-label{font-size:11px;color:#9db3d0;text-transform:uppercase;letter-spacing:1px;padding:12px 10px 8px}
+    .nav a{display:block;padding:12px 13px;border-radius:8px;margin:3px 0;font-size:14px;color:#dce8f8}
+    .nav a:hover,.nav a.active{background:#1c477d;color:#fff}
+    .main{flex:1;min-width:0}
+    .topbar{height:72px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid #e7edf5}
+    .topbar h2{font-size:19px;margin:0}
+    .user-area{display:flex;align-items:center;gap:12px;font-size:13px}
+    .avatar{width:38px;height:38px;border-radius:50%;background:#1769e0;color:#fff;display:grid;place-items:center;font-weight:bold;font-size:16px}
+    .logout{border:0;background:#fff0f0;color:#b42318;padding:10px 13px;border-radius:8px;font-weight:bold;cursor:pointer}
+    .content{padding:28px;max-width:1400px;margin:auto}
+    .welcome{background:linear-gradient(110deg,#1769e0,#164b9c);color:#fff;border-radius:16px;padding:28px;margin-bottom:24px}
+    .welcome h1{font-size:25px;margin:0 0 9px}
+    .welcome p{margin:0 0 18px;color:#e4efff;font-size:14px}
+    .primary-link{display:inline-block;background:#fff;color:#1769e0;padding:11px 16px;border-radius:8px;font-weight:bold;font-size:13px}
+    .section-title{font-size:18px;margin:27px 0 15px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .stat,.panel,.feature{background:#fff;border:1px solid #e8edf4;border-radius:13px;padding:19px}
+    .stat small{color:#77869b;font-size:13px}
+    .stat strong{display:block;font-size:27px;margin-top:10px;color:#1769e0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature{transition:.2s}
+    .feature:hover{transform:translateY(-2px);box-shadow:0 8px 22px #102c5412}
+    .feature-icon{width:42px;height:42px;background:#eaf2ff;color:#1769e0;border-radius:11px;display:grid;place-items:center;font-size:21px;margin-bottom:13px}
+    .feature h3{font-size:15px;margin:0 0 7px}
+    .feature p{font-size:13px;line-height:1.5;color:#77869b;margin:0}
+    .feature .arrow{display:inline-block;color:#1769e0;font-size:13px;font-weight:bold;margin-top:13px}
+    .two-col{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+    .panel h3{font-size:16px;margin:0 0 15px}
+    .empty{padding:18px;background:#f7f9fc;border-radius:8px;color:#77869b;font-size:13px}
+    .reminder{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #edf0f5;gap:10px}
+    .reminder:last-child{border-bottom:0}
+    .reminder b{display:block;font-size:14px}
+    .reminder small{display:block;color:#77869b;margin-top:5px;font-size:12px}
+    .status{font-size:11px;padding:6px 9px;border-radius:20px;background:#fff4df;color:#996400;white-space:nowrap}
+    .status.done{background:#e6f7ed;color:#18733b}
+    .profile-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #edf0f5;font-size:13px}
+    .profile-row:last-child{border:0}
+    .profile-row span:first-child{color:#77869b}
+    .plan{display:inline-block;background:#eaf2ff;color:#1769e0;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold}
+    .footer{text-align:center;color:#8b98aa;font-size:12px;padding:25px}
+    .mobile-menu{display:none;border:0;background:#eef4ff;color:#1769e0;padding:9px 12px;border-radius:7px;font-size:18px}
+    @media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}}
+    @media(max-width:700px){
+      .sidebar{position:fixed;left:-260px;top:0;bottom:0;z-index:10;transition:.25s;overflow:auto}
+      .sidebar.open{left:0}
+      .topbar{padding:0 14px;height:65px}
+      .topbar h2{font-size:16px}
+      .mobile-menu{display:block}
+      .content{padding:17px}
+      .stats{gap:9px}
+      .stat{padding:13px}
+      .stat strong{font-size:22px}
+      .grid{grid-template-columns:1fr 1fr;gap:10px}
+      .feature{padding:14px}
+      .welcome{padding:21px}
+      .welcome h1{font-size:21px}
+      .user-area{gap:7px}
+      #topUser{display:none}
+      .logout{padding:9px}
+    }
+    @media(max-width:390px){.grid{grid-template-columns:1fr}}
+  </style>
 </head>
 <body>
+<div class="layout">
 
-<aside class="sidebar" id="sidebar">
-  <div class="logo">MediGuide <span>Global</span></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">MediGuide <span>Global</span></div>
+    <nav class="nav">
+      <div class="nav-label">Main Menu</div>
+      <a class="active" href="dashboard.html">▦ &nbsp; Dashboard</a>
+      <a href="Medicine.html">⚕ &nbsp; Medicine Search</a>
+      <a href="scanner.html">▣ &nbsp; Medicine Scanner</a>
+      <a href="diseases.html">✚ &nbsp; Diseases</a>
+      <a href="ai-assistant.html">✦ &nbsp; AI Health Assistant</a>
+      <a href="interactions.html">⇄ &nbsp; Drug Interactions</a>
+      <a href="reminders.html">◷ &nbsp; Medicine Reminders</a>
 
-  <div class="menu-title">MAIN MENU</div>
-  <a class="nav-link active" href="dashboard.html">▦ &nbsp; Dashboard</a>
-  <a class="nav-link" href="medicine.html">⚕ &nbsp; Medicine Search</a>
-  <a class="nav-link" href="scanner.html">▧ &nbsp; Medicine Scanner</a>
-  <a class="nav-link" href="diseases.html">♡ &nbsp; Disease Library</a>
-  <a class="nav-link" href="ai-assistant.html">✧ &nbsp; AI Assistant</a>
-  <a class="nav-link" href="interactions.html">⇄ &nbsp; Drug Interactions</a>
-  <a class="nav-link" href="reminders.html">◷ &nbsp; Medicine Reminders</a>
+      <div class="nav-label">Account</div>
+      <a href="#profile">♙ &nbsp; My Profile</a>
+      <a href="pricing.html">★ &nbsp; Plans & Membership</a>
+      <a href="index.html">⌂ &nbsp; Visit Website</a>
+    </nav>
+  </aside>
 
-  <div class="menu-title">ACCOUNT</div>
-  <a class="nav-link" href="#profile">♙ &nbsp; My Profile</a>
-  <a class="nav-link" href="index.html">⌂ &nbsp; Visit Website</a>
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <h2>Dashboard</h2>
+      </div>
+      <div class="user-area">
+        <div class="avatar" id="avatar">U</div>
+        <span id="topUser">Loading account...</span>
+        <button class="logout" id="logoutBtn">Logout</button>
+      </div>
+    </header>
 
-  <div class="sidebar-bottom">
-    <a class="nav-link" href="index.html">↩ &nbsp; Back to Home</a>
-  </div>
-</aside>
-
-<div class="main">
-  <header class="topbar">
-    <div style="display:flex;align-items:center;gap:12px">
-      <button class="mobile-menu" id="menuBtn">☰</button>
-      <h2>My Dashboard</h2>
-    </div>
-    <div class="user">
-      <div class="avatar" id="avatar">U</div>
-      <span id="topUser">My Account</span>
-    </div>
-  </header>
-
-  <main class="content">
-    <section class="welcome">
-      <div>
-        <small>MEDIGUIDE GLOBAL / USER PORTAL</small>
+    <div class="content">
+      <section class="welcome">
         <h1>Welcome back, <span id="welcomeName">User</span>!</h1>
-        <p>Manage your medicine reminders and explore your health tools.</p>
-      </div>
-      <a class="btn-white" href="medicine.html" style="text-decoration:none">Search Medicine →</a>
-    </section>
+        <p>Your personal health information and tools are ready.</p>
+        <a class="primary-link" href="Medicine.html">Search Medicines →</a>
+      </section>
 
-    <section class="stats">
-      <div class="stat"><div class="icon">💊</div><small>Saved Reminders</small><strong id="total">0</strong></div>
-      <div class="stat"><div class="icon">✓</div><small>Taken Today</small><strong id="completed">0</strong></div>
-      <div class="stat"><div class="icon">◷</div><small>Pending Today</small><strong id="pending">0</strong></div>
-      <div class="stat"><div class="icon">📅</div><small>Today's Date</small><strong id="date" style="font-size:17px">--</strong></div>
-    </section>
-
-    <h2 class="section-title">Quick Access</h2>
-    <section class="quick-grid">
-      <a class="quick-card" href="medicine.html">
-        <div class="ico">💊</div><h3>Medicine Search</h3><p>Explore medicine information.</p>
-      </a>
-      <a class="quick-card" href="scanner.html">
-        <div class="ico">📷</div><h3>Medicine Scanner</h3><p>Upload a medicine photo.</p>
-      </a>
-      <a class="quick-card" href="diseases.html">
-        <div class="ico">🩺</div><h3>Disease Library</h3><p>Explore health information.</p>
-      </a>
-      <a class="quick-card" href="ai-assistant.html">
-        <div class="ico">✧</div><h3>AI Assistant</h3><p>Ask general health questions.</p>
-      </a>
-      <a class="quick-card" href="interactions.html">
-        <div class="ico">⇄</div><h3>Drug Interactions</h3><p>Check available interaction information.</p>
-      </a>
-      <a class="quick-card" href="reminders.html">
-        <div class="ico">⏰</div><h3>Reminders</h3><p>Manage your medicine schedule.</p>
-      </a>
-    </section>
-
-    <h2 class="section-title">Your Overview</h2>
-    <section class="grid">
-      <div class="panel">
-        <h3>Today's Medicine Schedule</h3>
-        <div id="schedule">
-          <div class="empty">Loading reminders...</div>
+      <h2 class="section-title">Your Overview</h2>
+      <section class="stats">
+        <div class="stat">
+          <small>Total Saved Reminders</small>
+          <strong id="total">0</strong>
         </div>
-        <a class="action" href="reminders.html">Manage Reminders →</a>
-      </div>
+        <div class="stat">
+          <small>Today's Completed</small>
+          <strong id="completed">0</strong>
+        </div>
+        <div class="stat">
+          <small>Today's Pending</small>
+          <strong id="pending">0</strong>
+        </div>
+      </section>
 
-      <div class="panel" id="profile">
-        <h3>My Profile</h3>
-        <div class="profile-row"><span>Account Name</span><b id="profileName">User</b></div>
-        <div class="profile-row"><span>Email</span><b id="profileEmail">Not connected</b></div>
-        <div class="profile-row"><span>Membership</span><b>Free Demo</b></div>
-        <div class="profile-row"><span>Account Status</span><b style="color:#15966b">Local Demo</b></div>
-        <p class="activity">Profile details and membership will be connected after account registration and backend setup.</p>
-      </div>
-    </section>
+      <h2 class="section-title">Health Tools</h2>
+      <section class="grid">
+        <a class="feature" href="Medicine.html">
+          <div class="feature-icon">⚕</div>
+          <h3>Medicine Search</h3>
+          <p>Search medicine information and available details.</p>
+          <span class="arrow">Open Search →</span>
+        </a>
+        <a class="feature" href="scanner.html">
+          <div class="feature-icon">▣</div>
+          <h3>Medicine Scanner</h3>
+          <p>Open the medicine scanning tool.</p>
+          <span class="arrow">Open Scanner →</span>
+        </a>
+        <a class="feature" href="diseases.html">
+          <div class="feature-icon">✚</div>
+          <h3>Diseases Information</h3>
+          <p>Explore general disease information.</p>
+          <span class="arrow">Explore →</span>
+        </a>
+        <a class="feature" href="ai-assistant.html">
+          <div class="feature-icon">✦</div>
+          <h3>AI Health Assistant</h3>
+          <p>Ask general health-information questions.</p>
+          <span class="arrow">Ask Assistant →</span>
+        </a>
+        <a class="feature" href="interactions.html">
+          <div class="feature-icon">⇄</div>
+          <h3>Drug Interactions</h3>
+          <p>Explore information about medicine interactions.</p>
+          <span class="arrow">Check Interactions →</span>
+        </a>
+        <a class="feature" href="reminders.html">
+          <div class="feature-icon">◷</div>
+          <h3>Medicine Reminders</h3>
+          <p>Manage your medicine reminder schedule.</p>
+          <span class="arrow">Manage Reminders →</span>
+        </a>
+      </section>
 
-    <section class="panel" style="margin-top:18px">
-      <h3>Recent Activity</h3>
-      <div class="activity" id="activity">Your dashboard activity will appear here when features are connected.</div>
-    </section>
+      <h2 class="section-title">Your Account</h2>
+      <section class="two-col" id="profile">
+        <div class="panel">
+          <h3>Today's Medicine Schedule</h3>
+          <div id="schedule" class="empty">Loading reminders...</div>
+        </div>
+        <div class="panel">
+          <h3>Profile Information</h3>
+          <div class="profile-row"><span>Account Name</span><strong id="profileName">Loading...</strong></div>
+          <div class="profile-row"><span>Email Address</span><strong id="profileEmail">Loading...</strong></div>
+          <div class="profile-row"><span>Membership</span><span class="plan" id="membership">Free</span></div>
+          <div class="profile-row"><span>Account Status</span><strong style="color:#18733b" id="accountStatus">Checking...</strong></div>
+          <div class="profile-row"><span>Today's Date</span><strong id="date">—</strong></div>
+        </div>
+      </section>
 
-    <div class="notice">
-      <b>Health Notice:</b> MediGuide Global is an informational tool, not a substitute for professional medical advice. Follow your doctor's instructions for medicine and treatment.
+      <div class="footer">© 2026 MediGuide Global. For general health information only.</div>
     </div>
   </main>
-  <footer class="footer">© 2026 MediGuide Global. All rights reserved.</footer>
 </div>
 
-<script>
-const getData = (key, fallback) => {
-  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
-  catch { return fallback; }
-};
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import {
+    getAuth,
+    onAuthStateChanged,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+  import {
+    getFirestore,
+    doc,
+    getDoc
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-const reminders = getData("mediguide_reminders_v1", []);
-const taken = getData("mediguide_taken_v1", {});
-const today = new Date().toISOString().slice(0,10);
+  const firebaseConfig = {
+    apiKey: "AIzaSyCt2haXRAL8YQ6mXA5SJTc8Fm49ZdOhHiM",
+    authDomain: "mediguide-global.firebaseapp.com",
+    projectId: "mediguide-global",
+    storageBucket: "mediguide-global.firebasestorage.app",
+    messagingSenderId: "491849692789",
+    appId: "1:491849692789:web:fe40513da3474b796aea3c",
+    measurementId: "G-R0E2536M76"
+  };
 
-const name = localStorage.getItem("mediguide_user_name") || "User";
-const email = localStorage.getItem("mediguide_user_email") || "Not connected";
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
 
-document.getElementById("welcomeName").textContent = name;
-document.getElementById("topUser").textContent = name;
-document.getElementById("profileName").textContent = name;
-document.getElementById("profileEmail").textContent = email;
-document.getElementById("avatar").textContent = name.charAt(0).toUpperCase();
+  const $ = id => document.getElementById(id);
 
-document.getElementById("date").textContent =
-  new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short"});
+  function readLocalData(key, fallback) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      return value ?? fallback;
+    } catch {
+      return fallback;
+    }
+  }
 
-function scheduled(item) {
-  const date = new Date(today + "T12:00:00");
-  return today >= item.startDate && item.days.includes(date.getDay());
-}
+  function showReminders() {
+    const reminders = readLocalData("mediguide_reminders_v1", []);
+    const taken = readLocalData("mediguide_taken_v1", {});
+    const today = new Date();
+    const todayString = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0")
+    ].join("-");
 
-const todays = reminders.filter(scheduled);
-const completed = todays.filter(r => taken[r.id + "_" + today]).length;
+    const todays = reminders.filter(item => {
+      if (!item || !item.startDate || !Array.isArray(item.days)) return false;
+      return todayString >= item.startDate && item.days.includes(today.getDay());
+    });
 
-document.getElementById("total").textContent = reminders.length;
-document.getElementById("completed").textContent = completed;
-document.getElementById("pending").textContent = todays.length - completed;
+    const completed = todays.filter(item => taken[item.id + "_" + todayString]).length;
 
-const schedule = document.getElementById("schedule");
+    $("total").textContent = reminders.length;
+    $("completed").textContent = completed;
+    $("pending").textContent = todays.length - completed;
 
-if (!todays.length) {
-  schedule.innerHTML = '<div class="empty">No medicine reminders scheduled for today.<br>Add your schedule to see it here.</div>';
-} else {
-  schedule.replaceChildren();
-  [...todays].sort((a,b)=>a.time.localeCompare(b.time)).forEach(item => {
-    const done = !!taken[item.id + "_" + today];
+    const schedule = $("schedule");
+    schedule.replaceChildren();
 
-    const row = document.createElement("div");
-    row.className = "reminder";
+    if (!todays.length) {
+      schedule.className = "empty";
+      schedule.textContent = "No medicine reminders scheduled for today.";
+      return;
+    }
 
-    const info = document.createElement("div");
-    const title = document.createElement("b");
-    title.textContent = item.medicine;
-    const detail = document.createElement("small");
-    detail.textContent = item.time + " · " + (item.dose || "No instructions entered");
-    info.append(title, detail);
+    schedule.className = "";
+    todays.sort((a, b) => String(a.time || "").localeCompare(String(b.time || "")));
 
-    const status = document.createElement("span");
-    status.className = "status" + (done ? " done" : "");
-    status.textContent = done ? "Taken" : "Pending";
+    todays.forEach(item => {
+      const done = !!taken[item.id + "_" + todayString];
 
-    row.append(info, status);
-    schedule.appendChild(row);
+      const row = document.createElement("div");
+      row.className = "reminder";
+
+      const info = document.createElement("div");
+      const name = document.createElement("b");
+      name.textContent = item.medicine || "Medicine";
+      const detail = document.createElement("small");
+      detail.textContent = (item.time || "Time not set") + " · " +
+        (item.dose || "No instructions entered");
+
+      info.append(name, detail);
+
+      const status = document.createElement("span");
+      status.className = "status" + (done ? " done" : "");
+      status.textContent = done ? "Taken" : "Pending";
+
+      row.append(info, status);
+      schedule.appendChild(row);
+    });
+  }
+
+  async function loadUser(user) {
+    const email = user.email || "";
+    const name = user.displayName || email.split("@")[0] || "User";
+
+    $("welcomeName").textContent = name;
+    $("topUser").textContent = email || name;
+    $("profileName").textContent = name;
+    $("profileEmail").textContent = email || "Not available";
+    $("avatar").textContent = name.charAt(0).toUpperCase();
+    $("accountStatus").textContent = "Active";
+    $("date").textContent = new Date().toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
+    });
+
+    // Read membership from the user's own Firestore profile.
+    try {
+      const profileRef = doc(db, "users", user.uid);
+      const profileSnap = await getDoc(profileRef);
+
+      if (auth.currentUser?.uid !== user.uid) return;
+
+      if (profileSnap.exists()) {
+        const data = profileSnap.data();
+        if (data.name) {
+          $("welcomeName").textContent = data.name;
+          $("profileName").textContent = data.name;
+          $("avatar").textContent = data.name.charAt(0).toUpperCase();
+        }
+        if (data.email) $("profileEmail").textContent = data.email;
+        $("membership").textContent = data.plan || "Free";
+      } else {
+        $("membership").textContent = "Free";
+      }
+    } catch (error) {
+      console.warn("Profile could not be loaded:", error);
+      $("membership").textContent = "Free";
+    }
+
+    showReminders();
+  }
+
+  // Protect this page: signed-out users are sent to login.
+  onAuthStateChanged(auth, user => {
+    if (!user) {
+      window.location.replace("login.html");
+      return;
+    }
+    loadUser(user);
   });
-}
 
-document.getElementById("activity").textContent =
-  reminders.length
-    ? reminders.length + " medicine reminder(s) currently saved in this browser. Your reminder records are stored locally."
-    : "No reminders have been saved yet. Start by adding a reminder.";
+  $("logoutBtn").addEventListener("click", async () => {
+    const button = $("logoutBtn");
+    button.disabled = true;
+    button.textContent = "Logging out...";
 
-document.getElementById("menuBtn").addEventListener("click", () => {
-  document.getElementById("sidebar").classList.toggle("open");
-});
+    try {
+      await signOut(auth);
+      window.location.replace("login.html");
+    } catch (error) {
+      console.error(error);
+      alert("Logout failed. Please try again.");
+      button.disabled = false;
+      button.textContent = "Logout";
+    }
+  });
+
+  $("menuBtn").addEventListener("click", () => {
+    $("sidebar").classList.toggle("open");
+  });
+
+  // Refresh dashboard reminder counts when returning to this tab.
+  window.addEventListener("focus", showReminders);
 </script>
 </body>
 </html>
